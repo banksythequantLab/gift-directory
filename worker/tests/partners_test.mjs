@@ -16,5 +16,8 @@ ok("anniversary guide gets Ouros Jewels", partnerBox("25th-anniversary-gifts").i
 ok("unrelated guide gets nothing", partnerBox("gifts-for-dog-lovers") === "" && partnerBox("valentines-day-gifts-for-him") === "");
 ok("awinLink encodes the target", awinLink("1", "https://x.com/a?b=c") === "https://www.awin1.com/cread.php?awinmid=1&awinaffid=3117877&ued=https%3A%2F%2Fx.com%2Fa%3Fb%3Dc");
 
+ok("product cards carry tracked links and the price date", law.includes("Executive Fidget Set") && (law.match(/awinmid=126587&amp;awinaffid=3117877/g) || []).length >= 3 && law.includes("price Nov 26, 2026"));
+ok("every product link is an Awin link for its own store", PARTNERS.every(p => (p.products || []).every(c => c.link.startsWith("https://www.awin1.com/cread.php?awinmid=" + p.mid + "&awinaffid=3117877"))));
+ok("jewelry titles drop the variant tail", PARTNERS[1].products.every(c => !/925/.test(c.title)));
 console.log(`partners_test: ${passed} passed, ${failed} failed`);
 if (failed) process.exitCode = 1;
