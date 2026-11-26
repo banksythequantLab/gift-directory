@@ -17,6 +17,7 @@ import { addAlert, addedPage, runAlerts } from "./alerts.js";
 import { countClick, clickReport } from "./clicks.js";
 import { indexNowDaily } from "./indexnow.js";
 import { seasonBox } from "./season.js";
+import { partnerBox } from "./partners.js";
 import { signupForm, subscribe, confirm, unsubscribe, sendWeekly, subscribedPage, confirmedPage, unsubscribedPage, weeklyEmail, pickItems } from "./newsletter.js";
 import { TEE, teePromo } from "./promo.js";
 import { REG_MAX_ITEMS, REG_POOL_MIN_CENTS, validateRegistry, registrySlug, validateRegItem, publicRegistry, REG_AI_SYSTEM, regAiPrompt, parseRegAi, poolTarget, reminderSendOn, validateReminder, reminderEmail } from "./registry.js";
@@ -792,7 +793,7 @@ export default {
 <p style="margin:10px 0 0"><a href="https://${st.slug}.${ROOT}/">See everything in the store →</a></p></section>` : "";
         const guideHtml = renderGuide(p, row, related(p, built), st ? `https://${st.slug}.${ROOT}/` : null, adSlot(env), teamNav(p, built),
           // A guide that shows AbracadabraNYC products also shows that store's current coupon codes.
-          ownBox + reviewBox(p.slug) + (env.EMAIL && env.MAIL_ADDRESS ? signupForm({ onSales: false }) : "") + (String(row.cards_json || "").includes('"cj:7889430:') ? reviewOffers("magic-kits-and-costume-gifts", await listedPromos(db).catch(() => [])) : ""));
+          ownBox + reviewBox(p.slug) + partnerBox(p.slug) + (env.EMAIL && env.MAIL_ADDRESS ? signupForm({ onSales: false }) : "") + (String(row.cards_json || "").includes('"cj:7889430:') ? reviewOffers("magic-kits-and-costume-gifts", await listedPromos(db).catch(() => [])) : ""));
         if (idx.some(r => r.slug === p.slug)) return html(guideHtml);
         const thin = html(noindexed(guideHtml)); thin.headers.set("x-robots-tag", "noindex, follow"); return thin;
       }
