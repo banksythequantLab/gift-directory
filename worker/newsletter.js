@@ -58,9 +58,20 @@ export async function unsubscribe(db, token) {
 }
 
 // This week's ten: biggest markdowns first, at most two from any one store so one retailer's sale isn't the whole list.
+// The list should read as real sales from many stores: markdowns of 55% or less come first (very large "was" prices are
+// the ones most often inflated), one product per store and per guide; then the rest of the list fills up, two per store at most.
+export const NEWS_MAX_PCT = 55;
 export function pickItems(deals, n = NEWS_ITEMS) {
-  const per = {}, out = [];
-  for (const c of deals || []) { const m = c.merchant || "?"; per[m] = (per[m] || 0) + 1; if (per[m] <= 2) out.push(c); if (out.length >= n) break; }
+  const pct = c => (c.was_cents ? Math.round((1 - c.price_cents / c.was_cents) * 100) : 0);
+  const list = deals || [], out = [], per = {}, guides = new Set();
+  const take = (c, maxPerStore, oneGuide) => {
+    const m = c.merchant || "?";
+    if (out.includes(c) || (per[m] || 0) >= maxPerStore || (oneGuide && c.slug && guides.has(c.slug))) return;
+    out.push(c); per[m] = (per[m] || 0) + 1; if (c.slug) guides.add(c.slug);
+  };
+  for (const c of list) { if (out.length >= n) break; if (pct(c) <= NEWS_MAX_PCT) take(c, 1, true); }
+  for (const c of list) { if (out.length >= n) break; take(c, 1, true); }
+  for (const c of list) { if (out.length >= n) break; take(c, 2, false); }
   return out;
 }
 // Links go to our own pages (where the price is re-checked and the store link lives), not straight to a store.

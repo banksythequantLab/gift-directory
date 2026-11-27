@@ -53,6 +53,11 @@ eq("an address never confirmed is deleted after a week", (await rows()).length, 
 
 ok("Friday 10am to 8pm Eastern is an issue; other times are not", issueFor(FRI) === "2026-11-20" && issueFor(THU) === null && issueFor(Date.parse("2026-11-20T13:00:00Z")) === null && issueFor(Date.parse("2026-11-21T02:00:00Z")) === null);
 eq("pickItems keeps two per store at most", pickItems([{ merchant: "a" }, { merchant: "a" }, { merchant: "a" }, { merchant: "b" }]).length, 3);
+{ const d = (m, p, s) => ({ merchant: m, price_cents: 100 - p, was_cents: 100, slug: s });
+  const got = pickItems([d("a", 60, "g1"), d("b", 60, "g2"), d("a", 40, "g3"), d("c", 30, "g3"), d("e", 28, "g5"), d("d", 25, "g4")], 3).map(c => c.merchant + (100 - c.price_cents));
+  eq("pickItems: 55% or less first, one per store and per guide", JSON.stringify(got), JSON.stringify(["a40", "e28", "d25"]));
+  const fill = pickItems([d("a", 60, "g1"), d("b", 58, "g2")], 5).map(c => c.merchant);
+  eq("pickItems: bigger markdowns still fill an otherwise short list", JSON.stringify(fill), JSON.stringify(["a", "b"])); }
 ok("the confirmation email promises nothing more without the click", /will not email this address again/.test(confirmEmail("t").text));
 ok("the sign-up box posts to the right place and has the trap", signupForm().includes('action="/api/subscribe"') && signupForm().includes('name="website"'));
 ok("off the sales page the box points to the sales page instead of 'this page'", signupForm({ onSales: false }).includes('href="/sales"') && !signupForm({ onSales: false }).includes("from this page") && signupForm().includes("from this page"));
