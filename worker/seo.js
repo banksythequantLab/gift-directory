@@ -1,4 +1,5 @@
 import { expertNote } from "./expert.js";
+import { ageNote, ageFaq, ageMeta } from "./agenotes.js";
 import { alertForm, ALERT_CSS } from "./alerts.js";
 import { CLICK_SCRIPT } from "./clicks.js";
 import { RECS_CSS, liveRecs, renderRecs, howWeChose } from "./recs.js";
@@ -1250,12 +1251,12 @@ export function renderGuide(p, row, related, storeUrl, ad = "", teams = "", extr
   const url = `${ROOT}/gifts/${p.slug}`, updated = new Date(row.updated_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
   // The count leads the reader to what the page holds: "Gifts for nurses: 16 picks in stock (2026)".
   const title = cards.length ? `${p.keyword}: ${cards.length} picks in stock (${new Date(row.updated_at).getUTCFullYear()}) | gift.directory` : `${p.keyword} | gift.directory`;
-  const recs = liveRecs(g.recs, cards), onSale = cards.filter(c => saveBadge(c)).length;
+  const recs = liveRecs(g.recs, cards), onSale = cards.filter(c => saveBadge(c)).length, faq = [...ageFaq(p.slug), ...g.faq];
   const body = `<div class="crumbs"><a href="/">gift.directory</a> › <a href="/gifts">Gift guides</a> › <a href="/gifts/topic/${topicSlug(p.topic)}">${esc(p.topic)}</a></div>
 <h1 style="font-family:Georgia,serif;margin:4px 0 6px">${esc(p.keyword)}</h1>
 <p class="muted" style="margin:0 0 12px">Updated ${esc(updated)}${cards.length ? ` · ${cards.length} gifts in stock now` : ""}</p>
 <section class="guide">${g.intro.map(x => `<p>${esc(x)}</p>`).join("")}</section>
-${expertNote(p.slug)}
+${expertNote(p.slug)}${ageNote(p.slug)}
 ${related.length >= 3 ? `<p class="muted see">See also: ${related.slice(0, 3).map(r => `<a href="/gifts/${r.slug}">${esc(r.keyword.charAt(0).toLowerCase() + r.keyword.slice(1))}</a>`).join(", ").replace(/, ([^,]*)$/, " and $1")}.</p>` : ""}
 ${p.anniversary ? `<p class="muted" style="font-size:1.02rem"><b>Traditional gift:</b> ${esc(p.anniversary.traditional.replace(/\s*\(ivory-colored, never real ivory\)/, " (ivory-colored)"))} · <b>Modern gift:</b> ${esc(p.anniversary.modern)}</p>` : ""}
 ${ownerPicks(p)}${amazonPicks(p)}${renderRecs(recs, saveBadge)}${cards.length ? (cards.some(c => c.group)
@@ -1266,14 +1267,14 @@ ${ownerPicks(p)}${amazonPicks(p)}${renderRecs(recs, saveBadge)}${cards.length ? 
     : `Every store on <a href="/">gift.directory</a> lets a group chip in with PayPal, straight to the organizer. <a href="/">Start your own gift store →</a>`}</div>
 ${houseAd(p.topic, p.slug)}${extra}
 ${teams}
-${g.faq.length ? `<h2 style="font-family:Georgia,serif">Questions people ask</h2>${g.faq.map(f => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}` : ""}
+${faq.length ? `<h2 style="font-family:Georgia,serif">Questions people ask</h2>${faq.map(f => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}` : ""}
 <h2 style="font-family:Georgia,serif">More gift guides</h2><nav class="rel" aria-label="Gift guides">${(related.length > 6 ? related.slice(3) : related).map(r => `<a href="/gifts/${r.slug}">${esc(r.keyword)}</a>`).join("")}<a href="/gifts/topic/${topicSlug(p.topic)}">All ${esc(p.topic)} guides →</a></nav>`;
   const ld = [
     { "@context": "https://schema.org", "@type": "ItemList", name: p.keyword, url, numberOfItems: cards.length, itemListElement: cards.map((c, i) => ({ "@type": "ListItem", position: i + 1, item: productLd(c) })) },
-    ...(g.faq.length ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: g.faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] : []),
+    ...(faq.length ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] : []),
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Gift guides", item: `${ROOT}/gifts` }, { "@type": "ListItem", position: 2, name: p.keyword, item: url }] },
   ];
-  return shell(title, g.meta, url, body, ld, ad, (cards.find(c => c.image) || {}).image);
+  return shell(title, ageMeta(p.slug) || g.meta, url, body, ld, ad, (cards.find(c => c.image) || {}).image);
 }
 // A guide needs at least this many picks to be listed (hub, topics, related links, sitemap) and indexed.
 // A thinner one still opens for anyone who has the link, but tells search engines not to index it.
