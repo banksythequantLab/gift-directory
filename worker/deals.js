@@ -202,14 +202,19 @@ export function blackFridayDates(year) {
   const d = n => new Date(Date.UTC(year, 10, n)).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" });
   const md = n => new Date(Date.UTC(year, 10, n)).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
   // The weekday is in the names of the last two days already, so they get the plain date.
-  return { year, thanksgiving: d(thanks), blackFriday: d(thanks + 1), smallBusiness: md(thanks + 2), cyberMonday: md(thanks + 4) };
+  const ymd = n => { const x = new Date(Date.UTC(year, 10, n)); return x.getUTCFullYear() * 10000 + (x.getUTCMonth() + 1) * 100 + x.getUTCDate(); };
+  return { year, thanksgiving: d(thanks), blackFriday: d(thanks + 1), smallBusiness: md(thanks + 2), cyberMonday: md(thanks + 4), bfYmd: ymd(thanks + 1), cmYmd: ymd(thanks + 4) };
 }
 // bf: the same checked markdowns, presented as the Black Friday page (/black-friday) with that season's dates and questions.
 export function renderSales({ deals = [], promos = [], ad = "", nowMs = Date.now(), under = null, signup = "", bf = false } = {}) {
   if (bf) under = null;
   if (under) promos = [];
   const et = new Date(new Date(nowMs).toLocaleString("en-US", { timeZone: "America/New_York" })), week = (et.getMonth() === 10 && et.getDate() >= 20) || (et.getMonth() === 11 && et.getDate() <= 1);
-  const h1 = bf ? "Black Friday gift deals" : under ? `Gift deals under ${under}` : "Gifts on sale now";
+  const todayYmd = et.getFullYear() * 10000 + (et.getMonth() + 1) * 100 + et.getDate();
+  // From Black Friday through Cyber Monday the page is about both days.
+  const cmWeek = bf && todayYmd >= blackFridayDates(et.getFullYear()).bfYmd && todayYmd <= blackFridayDates(et.getFullYear()).cmYmd;
+  const cmToday = cmWeek && todayYmd === blackFridayDates(et.getFullYear()).cmYmd;
+  const h1 = bf ? (cmWeek ? "Black Friday and Cyber Monday gift deals" : "Black Friday gift deals") : under ? `Gift deals under ${under}` : "Gifts on sale now";
   const bfd = blackFridayDates(et.getMonth() === 11 && et.getDate() > 2 ? et.getFullYear() + 1 : et.getFullYear());
   const bfFaq = [
     { q: `When is Black Friday ${bfd.year}?`, a: `Black Friday ${bfd.year} is ${bfd.blackFriday}, the day after Thanksgiving (${bfd.thanksgiving}). Small Business Saturday is ${bfd.smallBusiness} and Cyber Monday is ${bfd.cyberMonday}.` },
@@ -225,7 +230,7 @@ export function renderSales({ deals = [], promos = [], ad = "", nowMs = Date.now
   const body = `${SALE_CSS}<div class="crumbs"><a href="/">gift.directory</a> › ${bf ? `<a href="/sales">Sales</a> › Black Friday` : "Sales"}</div>
 <h1 style="font-family:Georgia,serif;margin:4px 0 6px">${h1}</h1>
 <p class="muted" style="margin:0 0 12px">Updated ${esc(today)} · ${week ? "Black Friday and Cyber Monday week · " : ""}${shown.length} marked-down gifts${under ? "" : ` · ${promos.length} offers from ${groupPromos(promos).length} stores`}</p>
-${budgets}${bf ? `<section class="guide"><p><b>Black Friday ${bfd.year}</b> is ${esc(bfd.blackFriday)}. Thanksgiving is ${esc(bfd.thanksgiving)}, Small Business Saturday is ${esc(bfd.smallBusiness)} and Cyber Monday is ${esc(bfd.cyberMonday)}. Many stores start their Black Friday prices a week or more early, so the markdowns below are live now and re-checked through the season.</p></section>` : (week ? `<p><a href="/black-friday"><b>Black Friday ${bfd.year}: dates and gift deals →</b></a></p>` : "")}<section class="guide"><p>Every gift below comes from one of our <a href="/gifts">gift guides</a>${under ? `, costs $${under} or less today,` : ""} and is selling for less than the retailer's own regular price right now. We ask the retailer catalog for each price again before listing it, and the date of that check is on the card.${under ? "" : " Coupon codes and sale events come straight from the stores we work with, with the end date each store gave."}</p></section>
+${budgets}${bf ? `<section class="guide">${cmWeek ? `<p><b>${cmToday ? "Cyber Monday is today." : `Cyber Monday is ${esc(bfd.cyberMonday)}.`}</b> Most stores keep their Black Friday prices through Cyber Monday, and some add new codes that day. Every markdown below was re-checked within the last two days, and the store coupon codes further down show the end date each store gave.</p>` : ""}<p><b>Black Friday ${bfd.year}</b> is ${esc(bfd.blackFriday)}. Thanksgiving is ${esc(bfd.thanksgiving)}, Small Business Saturday is ${esc(bfd.smallBusiness)} and Cyber Monday is ${esc(bfd.cyberMonday)}. Many stores start their Black Friday prices a week or more early, so the markdowns below are live now and re-checked through the season.</p></section>` : (week ? `<p><a href="/black-friday"><b>Black Friday ${bfd.year}: dates and gift deals →</b></a></p>` : "")}<section class="guide"><p>Every gift below comes from one of our <a href="/gifts">gift guides</a>${under ? `, costs $${under} or less today,` : ""} and is selling for less than the retailer's own regular price right now. We ask the retailer catalog for each price again before listing it, and the date of that check is on the card.${under ? "" : " Coupon codes and sale events come straight from the stores we work with, with the end date each store gave."}</p></section>
 ${top.length ? `<h2 style="font-family:Georgia,serif">Biggest markdowns</h2><div class="grid">${top.map(c => dealCard(c)).join("")}</div>` : ""}
 ${topics.map(([t, cs]) => `<h2 style="font-family:Georgia,serif">${esc(t)} on sale</h2><div class="grid">${cs.map(c => dealCard(c)).join("")}</div>`).join("")}
 ${promos.length ? `<h2 style="font-family:Georgia,serif">Coupon codes and store sales</h2><div class="promo">${groupPromos(promos).map(storeCard).join("")}</div>` : ""}
@@ -239,7 +244,7 @@ ${signup}${bf ? `<h2 style="font-family:Georgia,serif">Black Friday questions</h
     itemListElement: shown.map((c, i) => ({ "@type": "ListItem", position: i + 1, item: productLd(c) })) }] : []),
     ...(bf ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: bfFaq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] : []),
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Sales", item: "https://gift.directory/sales" }, ...(bf ? [{ "@type": "ListItem", position: 2, name: "Black Friday", item: url }] : [])] }];
-  const html = bf ? shell(`Black Friday Gift Deals ${bfd.year}: Price-Checked Markdowns | gift.directory`, `Black Friday ${bfd.year} is ${bfd.blackFriday}. Gifts from our guides marked down now, each with the store's regular price and the date we checked it, plus coupon codes.`.slice(0, 160), url, body, ld, ad, (shown.find(c => c.image) || {}).image) : shell(under ? `Gift deals under $${under}: price-checked markdowns | gift.directory` : "Gifts on sale now: checked markdowns and coupon codes | gift.directory",
+  const html = bf ? shell(`Black Friday${cmWeek ? " & Cyber Monday" : ""} Gift Deals ${bfd.year}: Price-Checked Markdowns | gift.directory`, `Black Friday ${bfd.year} is ${bfd.blackFriday}. Gifts from our guides marked down now, each with the store's regular price and the date we checked it, plus coupon codes.`.slice(0, 160), url, body, ld, ad, (shown.find(c => c.image) || {}).image) : shell(under ? `Gift deals under $${under}: price-checked markdowns | gift.directory` : "Gifts on sale now: checked markdowns and coupon codes | gift.directory",
     under ? `Gifts from our guides that cost $${under} or less and are marked down right now, each with the date its price was checked.` : "Gifts from our guides that are marked down right now, with the date each price was checked, plus current coupon codes and sales from the stores we work with.", url, body, ld, ad, (shown.find(c => c.image) || {}).image);
   return { html, empty: !shown.length && !promos.length, markdowns: shown.length };
 }

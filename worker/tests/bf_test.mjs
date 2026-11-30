@@ -20,6 +20,11 @@ ok("the page has its own canonical address", bf.includes('rel="canonical" href="
 ok("it names this year's Black Friday", bf.includes("Friday, November 27") && bf.includes("Black Friday Gift Deals 2026"));
 ok("it carries the questions as FAQ data", bf.includes('"FAQPage"') && bf.includes("When is Black Friday 2026?"));
 ok("after the season it points at next year", renderSales({ deals: [], bf: true, nowMs: DEC10 }).html.includes("Black Friday Gift Deals 2027"));
+const sat = renderSales({ deals: [], bf: true, nowMs: Date.parse("2026-11-28T17:00:00Z") }).html, cm = renderSales({ deals: [], bf: true, nowMs: Date.parse("2026-11-30T17:00:00Z") }).html;
+ok("Black Friday to Cyber Monday: page covers both", sat.includes("Black Friday and Cyber Monday gift deals") && sat.includes("Black Friday &amp; Cyber Monday Gift Deals 2026") && sat.includes("Cyber Monday is November 30."));
+ok("on Cyber Monday it says today", cm.includes("Cyber Monday is today."));
+ok("before Black Friday it does not", !bf.includes("Cyber Monday gift deals") && !bf.includes("Cyber Monday is today"));
+ok("after Cyber Monday it does not", !renderSales({ deals: [], bf: true, nowMs: Date.parse("2026-12-02T17:00:00Z") }).html.includes("Black Friday and Cyber Monday gift deals"));
 const sales = renderSales({ deals: [], promos: [], nowMs: Date.parse("2026-11-21T16:00:00Z") }).html;
 ok("the sales page links to it during the week", sales.includes('href="/black-friday"') && sales.includes('rel="canonical" href="https://gift.directory/sales"'));
 ok("but not in July", !renderSales({ deals: [], nowMs: Date.parse("2026-07-10T16:00:00Z") }).html.includes('href="/black-friday"'));
