@@ -12,6 +12,13 @@ const SAFETY = [
 ];
 const BUDGET = "For a classmate's birthday party, many families spend about $15 to $25. Grandparents, aunts and uncles often go higher, and a group of relatives can chip in on one bigger gift.";
 
+const TEEN_BUDGET = "For a teen you know well, many families spend $25 to $75; for a friend's party or a gift exchange, $15 to $30 is common. A gift card in that range is a safe fallback, and a group of relatives can go in together on one bigger item.";
+const TEEN_TIPS = [
+  "Ask a parent or sibling about sizes, the game console or phone they use, and what they already own; teens notice a near miss.",
+  "For clothing, shoes and tech, a gift receipt matters more than at any other age.",
+  "Something tied to what they do (a sport, an instrument, a game, a creator they follow) beats something generic made for teens.",
+  "Gift cards are not a cop-out at this age: many teens would rather choose. Pair one with a small physical item so there is something to open.",
+];
 export const AGE_NOTES = {
   "gifts-for-5-year-old-girls": {
     title: "What 5-year-olds tend to love",
@@ -45,6 +52,63 @@ export const AGE_NOTES = {
       { q: "Is a 6-year-old too young for video games or a tablet?", a: "That is a family decision, so for a child who isn't yours, ask the parents first. A physical game, building set or book never needs that conversation." },
     ],
   },
+  "gifts-for-15-year-old-boys": {
+    title: "What 15-year-olds tend to want",
+    meta: "Gift ideas for a 15-year-old boy, in stock now: what teens actually use, what to spend, and how to avoid a miss.",
+    budget: TEEN_BUDGET, tips: TEEN_TIPS, tipsTitle: "Before you buy",
+    likes: [
+      ["Gaming", "gift cards for his platform, a headset, controller or a desk light setup; ask which console or PC before buying hardware."],
+      ["Sports and training", "gear for the sport he plays, team merchandise, or recovery tools like a massage gun or foam roller."],
+      ["Getting around and independence", "a good backpack, a wallet, earbuds, a phone stand or portable charger."],
+      ["Building and making", "model kits, LEGO Technic, electronics or coding kits, a first tool set."],
+      ["Food", "snack boxes, hot sauce sets or a cookbook for teens who cook; fifteen-year-olds are always hungry."],
+    ],
+    faq: [
+      { q: "What do 15-year-old boys want for gifts?", a: "Most 15-year-olds want things tied to what they already spend time on: gaming, a sport, music or friends. Gift cards for their gaming platform, earbuds, sports gear and team merchandise are reliable. Ask a parent what he uses before buying tech." },
+      { q: "How much should I spend on a gift for a 15-year-old?", a: TEEN_BUDGET },
+      { q: "Is a gift card a good gift for a teenage boy?", a: "Yes. Many teens prefer choosing for themselves, especially for games, clothes and food. Pick the store or platform he actually uses, and add something small to open." },
+    ],
+  },
+  "gifts-for-16-year-old-girls": {
+    title: "What 16-year-olds tend to want",
+    meta: "Gift ideas for a 16-year-old girl, in stock now: what teens actually use, what to spend, and how to avoid a miss.",
+    budget: TEEN_BUDGET, tips: TEEN_TIPS, tipsTitle: "Before you buy",
+    likes: [
+      ["Her own space", "a vanity mirror with lights, string or LED lights, a cozy throw, a small plant or a room speaker."],
+      ["Beauty and self-care", "skincare sets, a hair tool, lip products or a bath set; ask what she already uses, since teens are particular about brands."],
+      ["Getting around", "a good tote or crossbody bag, a wallet, earbuds, a phone case or a portable charger. Sixteen often means a first driver's license, so car accessories fit too."],
+      ["Making and keeping memories", "an instant camera and film, a photo printer, a journal or a scrapbook kit."],
+      ["Experiences", "concert or event tickets, a class, or a day out with friends; many 16-year-olds value these more than things."],
+    ],
+    faq: [
+      { q: "What do 16-year-old girls want for gifts?", a: "Things for her room, self-care, music and getting around are reliable at 16: LED lights, skincare she already uses, earbuds, a good bag, an instant camera, or tickets to something with friends. If she just got her license, car accessories are a good fit." },
+      { q: "How much should I spend on a gift for a 16-year-old?", a: TEEN_BUDGET },
+      { q: "What is a good sweet 16 gift?", a: "Something that marks the milestone: a piece of jewelry, a keepsake with her name or birth date, an experience with friends, or something for her first car. A card with a note about who she is becoming means as much as the gift." },
+    ],
+  },
+  "most-unique-gifts": {
+    title: "What makes a gift feel unique",
+    meta: "Unique gift ideas that are in stock now, plus a quick way to make any gift feel one of a kind.",
+    budget: "Unique does not have to mean expensive. A $20 gift that fits one person exactly lands better than a $200 gift that could be for anyone.", budgetTitle: "What to spend",
+    tipsTitle: "How to make any gift feel unique",
+    tips: [
+      "Start from one specific thing about them: a place they love, an inside joke, a hobby they just picked up.",
+      "Personalize it: a name, a date, a map of a place that matters, or a photo.",
+      "Pick something they would not buy themselves: a nicer version of a thing they use every day, or a small luxury.",
+      "Add a short note saying why you chose it. That turns an ordinary item into a one-off.",
+    ],
+    likes: [
+      ["Personalized", "engraved, monogrammed or custom-printed items, star or city maps, custom portraits."],
+      ["Made by hand", "small-batch and handmade pieces from independent makers."],
+      ["Experiences", "classes, tastings, tickets or a subscription to something they love."],
+      ["Clever and useful", "well-designed gadgets and tools that solve one everyday annoyance."],
+      ["Conversation pieces", "odd, funny or beautiful objects people ask about when they see them."],
+    ],
+    faq: [
+      { q: "What is a unique gift idea?", a: "A unique gift is one that fits one person and no one else: something personalized, handmade, tied to a memory or hobby, or an experience. The picks on this page are in stock now; add a note saying why you chose it." },
+      { q: "How do I find a unique gift for someone who has everything?", a: "Look for experiences, consumables they would not buy themselves (special food, drink or skincare), a personalized version of something they already use, or a donation in their name to a cause they care about." },
+    ],
+  },
 };
 
 export const ageMeta = slug => (AGE_NOTES[slug] || {}).meta || "";
@@ -54,6 +118,6 @@ export function ageNote(slug) {
   const n = AGE_NOTES[slug]; if (!n) return "";
   return `<section class="guide"><h2 style="font-family:Georgia,serif">${esc(n.title)}</h2>
 <ul>${n.likes.map(([a, b]) => `<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join("")}</ul>
-<p><b>What to spend.</b> ${esc(BUDGET)}</p>
-<h3>Before you buy</h3><ul>${SAFETY.map(s => `<li>${s}</li>`).join("")}</ul></section>`;
+<p><b>${esc(n.budgetTitle || "What to spend")}.</b> ${esc(n.budget || BUDGET)}</p>
+<h3>${esc(n.tipsTitle || "Before you buy")}</h3><ul>${(n.tips ? n.tips.map(esc) : SAFETY).map(s => `<li>${s}</li>`).join("")}</ul></section>`;
 }
