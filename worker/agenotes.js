@@ -1,5 +1,6 @@
 // Age guides: what children that age tend to enjoy, what to spend, and what to keep away from them, above the picks.
 // Written by gift.directory (no named author). Safety lines link to the agency or poison center that says them.
+import { AGE_LIKES } from "./agegen.js";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const CPSC_BATTERY = "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Button-Cell-Coin-Battery-Information-Center";
 const POISON_TOYS = "https://calpoison.org/node/3253";
@@ -110,6 +111,30 @@ export const AGE_NOTES = {
     ],
   },
 };
+
+// Every other age guide (gifts-for-N-year-old-boys|girls) gets a generated note from AGE_LIKES; hand-written ones above win.
+const OLDER_KID_TIPS = [
+  "Check the age label on the box; it reflects safety testing, not only skill.",
+  "Ask a parent before giving anything with a screen, an online account or in-app purchases.",
+  "A bike, scooter, skateboard or skates should come with a helmet that fits; add pads for skating.",
+  "Something tied to what they already love beats a generic toy for the age.",
+];
+for (const [age, likes] of Object.entries(AGE_LIKES)) for (const who of ["boys", "girls"]) {
+  const slug = `gifts-for-${age}-year-old-${who}`; if (AGE_NOTES[slug]) continue;
+  const a = Number(age), kid = who === "boys" ? "boy" : "girl", them = who === "boys" ? "him" : "her", teen = a >= 13;
+  const top = likes.slice(0, 3).map(([x]) => x.toLowerCase()).join(", ").replace(/, ([^,]*)$/, " and $1");
+  AGE_NOTES[slug] = {
+    title: `What ${a}-year-olds tend to ${teen ? "want" : "love"}`,
+    meta: `${teen ? "Gift ideas" : "Birthday and Christmas gift ideas"} for a ${a}-year-old ${kid}, in stock now: what ${a}-year-olds ${teen ? "actually use" : "love"}, what to spend, and ${teen ? "how to avoid a miss" : "what to avoid"}.`,
+    likes,
+    ...(teen ? { budget: TEEN_BUDGET, tips: TEEN_TIPS } : a >= 9 ? { tips: OLDER_KID_TIPS } : {}),
+    faq: [
+      { q: `What do ${a}-year-old ${who} ${teen ? "want for gifts" : "like"}?`, a: `At ${a}, ${top} are reliable directions. What ${who === "boys" ? "he" : "she"} already loves (a sport, a show, an animal, a game) matters more than what is marketed to ${who}; ask a parent if you are not sure.` },
+      { q: `How much should I spend on a gift for a ${a}-year-old?`, a: teen ? TEEN_BUDGET : BUDGET },
+      { q: `What is a good last-minute gift for a ${a}-year-old ${kid}?`, a: teen ? "A gift card for a store or platform they actually use, paired with something small to open, such as a snack they like or a phone accessory." : `A book in a series ${them === "him" ? "he" : "she"} likes, an art or craft set, or a card game are easy to find in stores and nearly always used. Add a handwritten card.` },
+    ],
+  };
+}
 
 export const ageMeta = slug => (AGE_NOTES[slug] || {}).meta || "";
 export const ageFaq = slug => (AGE_NOTES[slug] || {}).faq || [];
