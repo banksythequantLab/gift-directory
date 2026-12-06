@@ -20,5 +20,7 @@ ok("generated kid note: safety list for 7", ageNote("gifts-for-7-year-old-boys")
 ok("generated 10-year-old note: older-kid tips", ageNote("gifts-for-10-year-old-girls").includes("Ask a parent before giving anything with a screen") && !ageNote("gifts-for-10-year-old-girls").includes("cpsc.gov"));
 ok("generated teen note: teen budget", ageNote("gifts-for-14-year-old-girls").includes("$25 to $75") && ageFaq("gifts-for-14-year-old-girls")[0].q === "What do 14-year-old girls want for gifts?");
 ok("pronouns follow the page", ageFaq("gifts-for-8-year-old-girls")[0].a.includes("she already loves") && ageFaq("gifts-for-8-year-old-boys")[0].a.includes("he already loves"));
+ok("topic notes: law office Secret Santa", ageNote("law-office-secret-santa-gifts").includes("Secret Santa at a law office") && ageFaq("law-office-secret-santa-gifts").length === 3);
+ok("topic notes use their own tips, not the toddler list", !ageNote("gifts-for-emts").includes("cpsc.gov") && ageNote("gifts-for-emts").includes("agencies set rules"));
 console.log(`agenotes_test: ${passed} passed, ${failed} failed`);
 if (failed) process.exitCode = 1;

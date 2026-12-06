@@ -1,6 +1,7 @@
 // Age guides: what children that age tend to enjoy, what to spend, and what to keep away from them, above the picks.
 // Written by gift.directory (no named author). Safety lines link to the agency or poison center that says them.
 import { AGE_LIKES } from "./agegen.js";
+import { TOPIC_NOTES } from "./topicnotes.js";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const CPSC_BATTERY = "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Button-Cell-Coin-Battery-Information-Center";
 const POISON_TOYS = "https://calpoison.org/node/3253";
@@ -112,6 +113,7 @@ export const AGE_NOTES = {
   },
 };
 
+for (const [slug, n] of Object.entries(TOPIC_NOTES)) if (!AGE_NOTES[slug]) AGE_NOTES[slug] = n;
 // Every other age guide (gifts-for-N-year-old-boys|girls) gets a generated note from AGE_LIKES; hand-written ones above win.
 const OLDER_KID_TIPS = [
   "Check the age label on the box; it reflects safety testing, not only skill.",

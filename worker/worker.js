@@ -652,6 +652,8 @@ export default {
   async fetch(request, env, ctx) {
     env = paypalMode(env); // sandbox or live PayPal credentials, by PAYPAL_ENV
     const url = new URL(request.url);
+    // Plain-http requests for our own hosts go to https, so search engines keep one address per page.
+    if (url.protocol === "http:" && /(^|\.)gift\.directory$/.test(url.hostname) && (request.method === "GET" || request.method === "HEAD")) { url.protocol = "https:"; return Response.redirect(url.toString(), 301); }
     const parts = url.pathname.split("/").filter(Boolean);
     const m = request.method;
     const db = env.DB;
