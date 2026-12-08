@@ -1,5 +1,5 @@
 // "This season": the right groups for the date, and no links to guides that are not listed.
-import { seasonGroups, seasonBox } from "../season.js";
+import { seasonGroups, seasonBox, shipBox } from "../season.js";
 
 let passed = 0, failed = 0;
 const ok = (n, c, d = "") => { c ? passed++ : (failed++, console.log(`FAIL  ${n}${d ? "  - " + d : ""}`)); };
@@ -18,6 +18,17 @@ const box = seasonBox(at("2026-11-20T17:00:00Z"), new Set(["what-to-bring-to-tha
 ok("unlisted guides are left out", box.includes("what-to-bring-to-thanksgiving-not-food") && !box.includes("friendsgiving-host-gifts") && !box.includes("eight-nights"));
 ok("non-guide pages stay", box.includes('href="/black-friday"') && box.includes('href="/christmas-shipping-deadlines"'));
 ok("a group with no listed guides drops out", !box.includes("<b>Hanukkah</b>"));
+
+// Order-by box on guides
+ok("ship box: Dec 8 says order by Dec. 14", shipBox(1796749200000, "gifts-for-dad").includes("Dec. 14"));
+ok("ship box: Dec 16 says standard is almost over", shipBox(1797440400000, "gifts-for-dad").includes("almost over"));
+ok("ship box: Dec 20 says fast shipping", shipBox(1797786000000, "gifts-for-dad").includes("fast shipping"));
+ok("ship box: Dec 24 points to last-minute gifts", shipBox(1798131600000, "gifts-for-dad").includes("last-minute-christmas-gifts"));
+ok("ship box: empty after Christmas", shipBox(1798304400000, "gifts-for-dad") === "");
+ok("ship box: empty in November", shipBox(1795194000000, "gifts-for-dad") === "");
+ok("ship box: empty on Hanukkah guides", shipBox(1796749200000, "hanukkah-gifts-for-kids") === "");
+ok("ship box: empty in a year without dates", shipBox(Date.UTC(2027, 11, 8, 17), "gifts-for-dad") === "");
+ok("ship box: 11:30 pm ET Dec 14 is still Dec 14", shipBox(Date.UTC(2026, 11, 15, 4, 30), "x").includes("Dec. 14</b> for standard"));
 
 console.log(`season_test: ${passed} passed, ${failed} failed`);
 if (failed) process.exitCode = 1;

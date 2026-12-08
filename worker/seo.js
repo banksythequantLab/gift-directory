@@ -1267,7 +1267,7 @@ const HOUSE_ADS = {
 const STORM_TOO = new Set(["gifts-for-campers", "gifts-for-hikers", "gifts-for-outdoorsmen", "gifts-for-boaters", "gifts-for-kayakers"]);
 export const houseAd = (topic, slug) => HOUSE_ADS[topic] ? HOUSE_ADS[topic](slug) : STORM_TOO.has(slug) ? HOUSE_ADS.Preparedness(slug) : "";
 // extra: more HTML after the house ad (the worker passes a link to a matching review page).
-export function renderGuide(p, row, related, storeUrl, ad = "", teams = "", extra = "") {
+export function renderGuide(p, row, related, storeUrl, ad = "", teams = "", extra = "", notice = "") {
   const g = JSON.parse(row.guide_json), cards = JSON.parse(row.cards_json || "[]");
   const url = `${ROOT}/gifts/${p.slug}`, updated = new Date(row.updated_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
   // The count leads the reader to what the page holds: "Gifts for nurses: 16 picks in stock (2026)".
@@ -1276,7 +1276,7 @@ export function renderGuide(p, row, related, storeUrl, ad = "", teams = "", extr
   const body = `<div class="crumbs"><a href="/">gift.directory</a> › <a href="/gifts">Gift guides</a> › <a href="/gifts/topic/${topicSlug(p.topic)}">${esc(p.topic)}</a></div>
 <h1 style="font-family:Georgia,serif;margin:4px 0 6px">${esc(p.keyword)}</h1>
 <p class="muted" style="margin:0 0 12px">Updated ${esc(updated)}${cards.length ? ` · ${cards.length} gifts in stock now` : ""}</p>
-<section class="guide">${g.intro.map(x => `<p>${esc(x)}</p>`).join("")}</section>
+${notice}<section class="guide">${g.intro.map(x => `<p>${esc(x)}</p>`).join("")}</section>
 ${expertNote(p.slug)}${ageNote(p.slug)}
 ${related.length >= 3 ? `<p class="muted see">See also: ${related.slice(0, 3).map(r => `<a href="/gifts/${r.slug}">${esc(r.keyword.charAt(0).toLowerCase() + r.keyword.slice(1))}</a>`).join(", ").replace(/, ([^,]*)$/, " and $1")}.</p>` : ""}
 ${p.anniversary ? `<p class="muted" style="font-size:1.02rem"><b>Traditional gift:</b> ${esc(p.anniversary.traditional.replace(/\s*\(ivory-colored, never real ivory\)/, " (ivory-colored)"))} · <b>Modern gift:</b> ${esc(p.anniversary.modern)}</p>` : ""}

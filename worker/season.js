@@ -54,3 +54,23 @@ export function seasonBox(nowMs = Date.now(), listed = null) {
   return `<section class="season" style="margin:18px 0"><h2 class="hh" style="font-family:Georgia,serif">This season</h2>
 ${groups.map(g => `<p style="margin:10px 0 4px"><b>${esc(g.title)}</b></p><nav class="rel" aria-label="${esc(g.title)}">${g.links.map(([href, t]) => `<a href="${esc(href)}">${esc(t)}</a>`).join("")}</nav>`).join("\n")}</section>`;
 }
+
+// "Order by" box for guide pages, Dec 1-24. Carrier last-ship dates are the ones on /christmas-shipping-deadlines
+// (USPS, UPS, FedEx 2026, checked Nov 19, 2026); stores need a day or two to send an order, so ordering comes first.
+// Add a year (and update that page) before it runs out; with no dates for the year the box is empty.
+const SHIP_PHASES = {
+  2026: [
+    [1, 14, "Ordering for Christmas?", "Order by about <b>Dec. 14</b> for standard shipping. Stores' last days to ship by ground are Dec. 15-18, and most need a day or two to send your order. Check the \"arrives by\" date at checkout."],
+    [15, 18, "Standard shipping is almost over", "Ground cutoffs run Dec. 15-18. For anything you order now, choose 2-day or faster shipping and check that checkout shows arrival by Dec. 24."],
+    [19, 22, "Choose fast shipping now", "Two-day services ship until <b>Dec. 22</b> and overnight until <b>Dec. 23</b>. Only order where checkout shows arrival by Dec. 24."],
+    [23, 24, "Too late for most shipping", "Look for same-day delivery or in-store pickup, or give a gift card or an experience instead. <a href=\"/gifts/last-minute-christmas-gifts\">Last-minute Christmas gifts &rarr;</a>"],
+  ],
+};
+export function shipBox(nowMs = Date.now(), slug = "") {
+  if (/hanukkah/.test(slug)) return "";
+  const et = new Date(new Date(nowMs).toLocaleString("en-US", { timeZone: "America/New_York" }));
+  if (et.getMonth() !== 11) return "";
+  const day = et.getDate(), phase = (SHIP_PHASES[et.getFullYear()] || []).find(([a, b]) => day >= a && day <= b);
+  if (!phase) return "";
+  return `<aside class="shipbox" style="border:1px solid #c9b37e;background:#fbf6e9;border-radius:8px;padding:10px 14px;margin:0 0 14px;max-width:780px"><b>${phase[2]}</b> ${phase[3]} <a href="/christmas-shipping-deadlines">All shipping deadlines &rarr;</a></aside>`;
+}
