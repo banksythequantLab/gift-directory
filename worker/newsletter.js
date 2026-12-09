@@ -61,6 +61,7 @@ export async function unsubscribe(db, token) {
 // The list should read as real sales from many stores: markdowns of 55% or less come first (very large "was" prices are
 // the ones most often inflated), one product per store and per guide; then the rest of the list fills up, two per store at most.
 export const NEWS_MAX_PCT = 55;
+export const PRICE_BANDS = [["Under $25", 0, 2500], ["$25 to $50", 2500, 5000], ["$50 to $100", 5000, 10000], ["$100 and up", 10000, Infinity]];
 export function pickItems(deals, n = NEWS_ITEMS) {
   const pct = c => (c.was_cents ? Math.round((1 - c.price_cents / c.was_cents) * 100) : 0);
   const list = deals || [], out = [], per = {}, guides = new Set();
@@ -69,7 +70,12 @@ export function pickItems(deals, n = NEWS_ITEMS) {
     if (out.includes(c) || (per[m] || 0) >= maxPerStore || (oneGuide && c.slug && guides.has(c.slug))) return;
     out.push(c); per[m] = (per[m] || 0) + 1; if (c.slug) guides.add(c.slug);
   };
-  for (const c of list) { if (out.length >= n) break; if (pct(c) <= NEWS_MAX_PCT) take(c, 1, true); }
+  // First pass goes round the price ranges in turn, so the list has gifts at every budget instead of ten items at the cap.
+  const pools = PRICE_BANDS.map(([, lo, hi]) => list.filter(c => pct(c) <= NEWS_MAX_PCT && c.price_cents >= lo && c.price_cents < hi));
+  for (let moved = true; moved && out.length < n;) {
+    moved = false;
+    for (const pool of pools) { if (out.length >= n) break; const c = pool.find(x => !out.includes(x) && (per[x.merchant || "?"] || 0) < 1 && !(x.slug && guides.has(x.slug))); if (c) { take(c, 1, true); moved = true; } }
+  }
   for (const c of list) { if (out.length >= n) break; take(c, 1, true); }
   for (const c of list) { if (out.length >= n) break; take(c, 2, false); }
   return out;
@@ -77,10 +83,15 @@ export function pickItems(deals, n = NEWS_ITEMS) {
 // Links go to our own pages (where the price is re-checked and the store link lives), not straight to a store.
 export function weeklyEmail(items, { address, token, nowMs = Date.now() }) {
   const day = new Date(nowMs).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "America/New_York" });
-  const lines = items.map((c, i) => { const pct = Math.round((1 - c.price_cents / c.was_cents) * 100);
-    return `${i + 1}. ${c.title}\n   ${money(c.price_cents)} at ${c.merchant} (regular price ${money(c.was_cents)}, ${pct}% off)\n   ${ROOT}/gifts/${c.slug}`; });
-  return { subject: `${items.length} gifts marked down this week (${day})`,
-    text: `These were the biggest markdowns on gift.directory when we checked prices this morning. Each link opens the gift guide the product is in, with the store link and today's price.\n\n${lines.join("\n\n")}\n\nAll of today's markdowns: ${ROOT}/sales\n\n` +
+  // Grouped by price, cheapest group first; numbering runs through the whole email.
+  let i = 0;
+  const line = c => { const pct = Math.round((1 - c.price_cents / c.was_cents) * 100);
+    return `${++i}. ${c.title}\n   ${money(c.price_cents)} at ${c.merchant} (regular price ${money(c.was_cents)}, ${pct}% off)\n   ${ROOT}/gifts/${c.slug}`; };
+  const lines = PRICE_BANDS.map(([label, lo, hi]) => { const g = items.filter(c => c.price_cents >= lo && c.price_cents < hi).sort((a, b) => a.price_cents - b.price_cents);
+    return g.length ? `${label.toUpperCase()}\n\n${g.map(line).join("\n\n")}` : ""; }).filter(Boolean);
+  const low = items.length ? Math.min(...items.map(c => c.price_cents)) : 0;
+  return { subject: `${items.length} gifts on sale this week, from ${money(low)} (${day})`,
+    text: `Gifts on sale at every budget, from when we checked prices this morning. Each link opens the gift guide the product is in, with the store link and today's price.\n\n${lines.join("\n\n")}\n\nAll of today's markdowns: ${ROOT}/sales\n\n` +
       `Sales end without notice, so the store's page has the final price. gift.directory may earn a commission when you buy through its links, at no extra cost to you.\n\n` +
       `You are getting this because you asked for it at gift.directory and confirmed this address.\nStop these emails (one click, and we delete your address): ${ROOT}/api/subscribe/unsubscribe?t=${token}\n\ngift.directory\n${address}` };
 }

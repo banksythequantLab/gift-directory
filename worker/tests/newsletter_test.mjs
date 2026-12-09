@@ -65,5 +65,21 @@ ok("the sales page shows the box only when it is given one", renderSales({ deals
 eq("a refusal is a 400", subscribedPage({ ok: false, error: "x" }).status, 400);
 ok("a batch is bounded", NEWS_BATCH <= 50);
 
+// Price spread: 12 big markdowns over $100 and a few cheaper ones; the ten must reach every price range.
+{
+  const D = (i, price, pct, m) => ({ title: "T" + i, slug: "g" + i, merchant: m || "s" + i, price_cents: price, was_cents: Math.round(price / (1 - pct / 100)) });
+  const big = Array.from({ length: 12 }, (_, i) => D(i, 15000 + i, 55));
+  const cheap = [D(20, 1500, 30), D(21, 3500, 25), D(22, 7000, 40)];
+  const picked = pickItems([...big, ...cheap], 10);
+  ok("spread: one gift under $25", picked.some(c => c.price_cents < 2500));
+  ok("spread: one gift $25-50", picked.some(c => c.price_cents >= 2500 && c.price_cents < 5000));
+  ok("spread: one gift $50-100", picked.some(c => c.price_cents >= 5000 && c.price_cents < 10000));
+  ok("spread: still ten", picked.length === 10);
+  const em = weeklyEmail(picked, { address: "A", token: "t" });
+  ok("email groups by price, cheapest first", em.text.indexOf("UNDER $25") < em.text.indexOf("$25 TO $50") && em.text.indexOf("$50 TO $100") < em.text.indexOf("$100 AND UP"));
+  ok("email subject gives the lowest price", em.subject.includes("from $15"));
+  ok("email numbering runs 1 to 10", em.text.includes("\n1. T20") && em.text.includes("10. "));
+}
+
 console.log(`${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
