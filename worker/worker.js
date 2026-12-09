@@ -15,7 +15,7 @@ import { RECS_SYSTEM, recsPrompt, recsStyle, parseRecs } from "./recs.js";
 import { pickAlternates } from "./more.js";
 import { addAlert, addedPage, runAlerts } from "./alerts.js";
 import { countClick, clickReport } from "./clicks.js";
-import { indexNowDaily } from "./indexnow.js";
+import { indexNowDaily, changedUrls } from "./indexnow.js";
 import { seasonBox, shipBox } from "./season.js";
 import { partnerBox } from "./partners.js";
 import { signupForm, subscribe, confirm, unsubscribe, sendWeekly, subscribedPage, confirmedPage, unsubscribedPage, weeklyEmail, pickItems } from "./newsletter.js";
@@ -731,6 +731,8 @@ export default {
       if (url.pathname === "/api/seo/indexnow" && request.method === "POST") {
         if (!env.BUILD_TOKEN || request.headers.get("x-build-token") !== env.BUILD_TOKEN) return new Response(JSON.stringify({ error: "not allowed" }), { status: 403 });
         const b = await request.json().catch(() => ({}));
+        // listOnly: return the URLs without pinging, so a machine outside Cloudflare can send them (IndexNow often answers Cloudflare with 429).
+        if (b.listOnly) return new Response(JSON.stringify({ ok: true, urls: await changedUrls(db, { all: !!b.all, hours: Number(b.hours) || 26 }) }), { headers: { "content-type": "application/json" } });
         return new Response(JSON.stringify(await indexNowDaily(db, env, { all: !!b.all, hours: Number(b.hours) || 26 }).catch(e => ({ ok: false, error: String(e) }))), { headers: { "content-type": "application/json" } });
       }
       // ---------- Sales: markdowns with a freshly checked price, and the stores' own coupon codes and sales ----------
