@@ -654,6 +654,8 @@ export default {
     const url = new URL(request.url);
     // Plain-http requests for our own hosts go to https, so search engines keep one address per page.
     if (url.protocol === "http:" && /(^|\.)gift\.directory$/.test(url.hostname) && (request.method === "GET" || request.method === "HEAD")) { url.protocol = "https:"; return Response.redirect(url.toString(), 301); }
+    // www is one more copy of the main site; send it to gift.directory before any store or platform lookup.
+    if (url.hostname === "www.gift.directory") return Response.redirect(`https://gift.directory${url.pathname}${url.search}`, 301);
     const parts = url.pathname.split("/").filter(Boolean);
     const m = request.method;
     const db = env.DB;
