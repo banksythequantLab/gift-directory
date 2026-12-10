@@ -36,6 +36,8 @@ export function seasonGroups(nowMs = Date.now()) {
       ["/gifts/what-to-bring-to-christmas-dinner-not-food", "What to bring to Christmas dinner (not food)"],
       ["/gifts/christmas-hostess-gifts-under-25", "Christmas hostess gifts under $25"],
       ["/gifts/christmas-eve-box-ideas", "Christmas Eve box ideas"],
+      ["/gifts/long-distance-christmas-gifts", "Long-distance gifts that ship to them"],
+      ["/gifts/first-christmas-together-gifts", "First Christmas together"],
       ["/gifts/christmas-gifts-for-lawyers", "Christmas gifts for lawyers"],
       ["/gifts/secret-santa-gifts-under-25", "Secret Santa gifts under $25"],
       ["/gifts/white-elephant-gifts-under-30", "White elephant gifts under $30"],
