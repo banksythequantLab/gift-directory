@@ -86,6 +86,7 @@ async function buildGuide(db, env, p, { cardsOnly = false } = {}) {
   let guide = null;
   const old = await db.prepare("SELECT guide_json FROM seo_pages WHERE slug=?").bind(p.slug).first();
   if (cardsOnly && old) guide = JSON.parse(old.guide_json);
+  else if (p.guideText && parseGuide(p.guideText, p)) guide = parseGuide(p.guideText, p);
   else { let why = "unparseable"; guide = parseGuide(await ai(GUIDE_SYSTEM, guidePrompt(p)).catch(e => { why = String(e && e.message || e).slice(0, 120); return null; }), p); if (!guide) return { ok: false, error: "the model gave no usable guide", why }; }
   const brief = pageBrief(p);
   // A "10 best" page with fixed slots: one search per category, the top in-stock product of each, then one AI call for the reasons.
