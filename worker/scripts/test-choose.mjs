@@ -1,0 +1,10 @@
+import { readFileSync } from "node:fs";
+import { PAGES, renderGuide } from "../seo.js";
+const p = PAGES.find(x => x.slug === "gifts-for-shih-tzu-lovers");
+const cards = [12, 16.95, 19.99, 30, 41.94, 55, 64, 120].map((d, i) => ({ title: "Test item " + i, merchant: i % 2 ? "chewy.com" : "faoschwarz.com", url: "https://x.test/" + i, price_cents: Math.round(d * 100), was_cents: i === 4 ? 6000 : 0, reason: "r" }));
+const row = { guide_json: JSON.stringify({ meta: "m".repeat(90), intro: ["Intro paragraph one is long enough to pass."], faq: [] }), cards_json: JSON.stringify(cards), updated_at: Date.now() };
+const html = await renderGuide(p, row, [], "", "", "", "", "").text?.() ?? renderGuide(p, row, [], "");
+const s = typeof html === "string" ? html : String(html);
+for (const k of ["Quick picks by budget", "Under $25:", "Biggest markdown", "How to choose gifts for shih tzu lovers", "What to skip", "Not into shopping?", "When to order"]) console.log(s.includes(k) ? "OK  " : "MISS", k);
+const t = s.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ");
+console.log("words on page:", (t.match(/[A-Za-z']{2,}/g) || []).length, "| asterisks left:", (s.match(/\*[a-z]/g) || []).length);

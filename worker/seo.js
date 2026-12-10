@@ -3,6 +3,7 @@ import { ageNote, ageFaq, ageMeta } from "./agenotes.js";
 import { alertForm, ALERT_CSS } from "./alerts.js";
 import { CLICK_SCRIPT } from "./clicks.js";
 import { RECS_CSS, liveRecs, renderRecs, howWeChose } from "./recs.js";
+import { chooseNote, budgetNote } from "./choose.js";
 // Long-tail gift guides at gift.directory/gifts/<slug>: one keyword per page, real products from
 // Channel3 with AI reasons, a short guide and FAQ written once and stored, server-rendered for crawlers.
 
@@ -1285,9 +1286,10 @@ ${notice}<section class="guide">${g.intro.map(x => `<p>${esc(x)}</p>`).join("")}
 ${expertNote(p.slug)}${ageNote(p.slug)}
 ${related.length >= 3 ? `<p class="muted see">See also: ${related.slice(0, 3).map(r => `<a href="/gifts/${r.slug}">${esc(r.keyword.charAt(0).toLowerCase() + r.keyword.slice(1))}</a>`).join(", ").replace(/, ([^,]*)$/, " and $1")}.</p>` : ""}
 ${p.anniversary ? `<p class="muted" style="font-size:1.02rem"><b>Traditional gift:</b> ${esc(p.anniversary.traditional.replace(/\s*\(ivory-colored, never real ivory\)/, " (ivory-colored)"))} · <b>Modern gift:</b> ${esc(p.anniversary.modern)}</p>` : ""}
-${ownerPicks(p)}${amazonPicks(p)}${renderRecs(recs, saveBadge)}${cards.length ? (cards.some(c => c.group)
+${ownerPicks(p)}${amazonPicks(p)}${renderRecs(recs, saveBadge)}${budgetNote(cards)}${cards.length ? (cards.some(c => c.group)
   ? groupCards(cards).map(([label, cs]) => `<h2 style="font-family:Georgia,serif">${esc(label)}</h2><div class="grid">${cs.map(c => card(c, p.slug)).join("")}</div>`).join("")
   : `<h2 style="font-family:Georgia,serif">${recs ? `All ${cards.length} picks` : "Our picks"}</h2><div class="grid">${cards.map(c => card(c, p.slug)).join("")}</div>`) : ""}${onSale ? `<p class="muted">${onSale} of these ${onSale === 1 ? "is" : "are"} marked down from the retailer's regular price as of ${esc(updated)}. <a href="/sales">See every gift on sale now →</a></p>` : ""}${p.ownerPicks && p.ownerPicks.more ? "" : amazonMore(p, cards)}${cards.length ? howWeChose(p, cards.length, updated, !!AMAZON_TAG) : ""}
+${chooseNote(p.slug, p.keyword)}
 <div class="cta"><b style="font-size:1.1rem">Going in together?</b><br>${storeUrl
     ? `Find more and start a group gift at <a href="${esc(storeUrl)}">${esc(storeUrl.replace(/^https:\/\//, "").replace(/\/$/, ""))}</a> — everyone chips in with PayPal, straight to the organizer.`
     : `Every store on <a href="/">gift.directory</a> lets a group chip in with PayPal, straight to the organizer. <a href="/">Start your own gift store →</a>`}</div>
