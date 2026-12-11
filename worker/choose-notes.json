@@ -13960,5 +13960,110 @@
    "Offer to host a five-minute magic trick tutorial via video call the week before so the bride-to-be and her friends can practice a group reveal moment."
   ],
   "timing": "Order personalized or handmade spooky items at least two weeks out so nothing arrives crushed or last-minute. If the gift involves a custom magic trick or printed prop, give yourself extra buffer for proofing and shipping."
+ },
+ "gifts-for-board-game-lovers": {
+  "choose": [
+   {
+    "h": "Find out what they already own",
+    "t": "Board game fans tend to have a shelf they know by heart, and a second copy of a favorite is the most common gift misfire. Ask a partner or housemate for a quick photo of the shelf, or check whether they keep a wish list on a game-tracking site."
+   },
+   {
+    "h": "Match the game to their group",
+    "t": "A heavy strategy game that takes three hours is a poor fit for someone who mostly plays with two people after dinner. Think about who they play with and how long a usual game night runs, then look for games built for that player count and play time."
+   },
+   {
+    "h": "Accessories suit the collector who has everything",
+    "t": "When their shelf is already full, a dice tower, a set of heavier dice, a shuffler or a box organizer improves every game they own. These are safe because they rarely duplicate something, and they show you noticed how they actually play."
+   },
+   {
+    "h": "Check the age and complexity on the box",
+    "t": "Most game boxes list a recommended age and a rough difficulty. If the gift is meant for family game night with children, pick something the youngest player can follow, or the game will sit unopened."
+   },
+   {
+    "h": "Two-player games for couples",
+    "t": "Plenty of board game lovers play mostly with a partner. A game designed for exactly two players is often a better choice than a big party game that needs four or more people to work well."
+   }
+  ],
+  "avoid": [
+   "Skip expansions unless you are certain they own the base game, because an expansion is useless without it.",
+   "Avoid buying the newest hyped release on a guess; serious players often already pre-ordered it.",
+   "Don't pick a long, rules-heavy game for someone who only plays casually at holidays."
+  ],
+  "beyond": [
+   "Host a game night at your place with snacks and let them pick what everyone plays.",
+   "Offer to learn their favorite complicated game so they finally have someone new to play it with.",
+   "Make a handmade card or score pad for a game they play all the time."
+  ],
+  "timing": "Popular games can sell out in December, so order a couple of weeks before Christmas. Accessories and organizers are usually easier to find closer to the holiday."
+ },
+ "gifts-for-fishermen": {
+  "choose": [
+   {
+    "h": "Know what kind of fishing they do",
+    "t": "Fly fishing, bass fishing from a boat, surf casting and ice fishing each use different gear. A lure or rod built for one style can be useless for another, so find out where and how they usually fish before buying tackle."
+   },
+   {
+    "h": "Comfort gear is a safe choice",
+    "t": "Sun shirts, warm gloves that let fingers move, a good hat and polarized sunglasses get used on every trip, whatever they fish for. Check sizes, and remember that polarized lenses help them see into the water, not just block glare."
+   },
+   {
+    "h": "Organization helps every angler",
+    "t": "Tackle boxes, waterproof bags, rod holders and line management tools rarely duplicate what someone owns, and they make each trip easier. Look for sturdy latches and water resistance, since gear gets wet and banged around."
+   },
+   {
+    "h": "Leave rods and reels to the angler",
+    "t": "Rods and reels are personal: weight, length, action and the reel's balance all matter to the person using them. If you want to give one, a gift card to a tackle shop or a planned shopping trip together avoids guessing."
+   },
+   {
+    "h": "Check the rules for licenses and gear",
+    "t": "Fishing licenses are issued by each state, and some places limit hooks, bait or methods. A license renewal or a guided trip can be a thoughtful gift, but confirm the details with the state's wildlife agency first."
+   }
+  ],
+  "avoid": [
+   "Skip novelty gadgets that promise to catch more fish; most experienced anglers already know what works for them.",
+   "Avoid buying lures or line weights at random, because the wrong size or type often goes unused.",
+   "Don't pick clothing in bright colors for someone who fishes clear, shallow water, where fish can be spooked easily."
+  ],
+  "beyond": [
+   "Plan a day trip to a lake or river they have wanted to try and handle the driving.",
+   "Offer to clean, organize and label their tackle box over a winter weekend.",
+   "Frame a photo of their best catch with the date and place written on it."
+  ],
+  "timing": "Order clothing and gear about two weeks before Christmas so there is time to swap sizes. If you are booking a guided trip, check the season first, since many waters slow down or close in winter."
+ },
+ "prank-gifts": {
+  "choose": [
+   {
+    "h": "Know their sense of humor",
+    "t": "The best prank gifts land with someone who laughs at themselves. A brother who loves pulling jokes on others usually enjoys getting one back, but a dad who hates surprises may not, so think about how he reacts when he is the one fooled."
+   },
+   {
+    "h": "Keep it harmless and clean",
+    "t": "Good pranks end in a laugh, not a mess or a sore spot. Choose things that make a sound, look silly or play a trick, and skip anything that stains, sticks, stings or could break something in the house."
+   },
+   {
+    "h": "Plan the reveal",
+    "t": "A prank gift is half the item and half the moment. Decide when and where it gets opened, and who will be watching, so the joke works and nobody feels embarrassed in front of the wrong crowd."
+   },
+   {
+    "h": "Pair the joke with something real",
+    "t": "A gag gift lands better when it comes with something they will actually use, like a favorite snack or a small practical item. The real gift keeps the joke from feeling like you skipped the present."
+   },
+   {
+    "h": "Think about who else is in the house",
+    "t": "Young children, pets and anyone with a heart condition or a strong startle reaction can be affected by jump scares and loud noises. Pick a prank that suits everyone who might be around when it goes off."
+   }
+  ],
+  "avoid": [
+   "Avoid pranks that involve food someone might actually eat, like fake candy that is too hot or salty.",
+   "Skip anything that damages property, such as permanent dyes, glitter bombs or items that can leak.",
+   "Don't pick a joke about something they are sensitive about, like their weight, age or job."
+  ],
+  "beyond": [
+   "Wrap a small gift inside a series of nested boxes so the unwrapping itself is the joke.",
+   "Make a fake award certificate for a family inside joke and present it at dinner.",
+   "Set up a harmless scavenger hunt around the house that ends with the real present."
+  ],
+  "timing": "Most novelty and joke items ship quickly, so a week ahead is usually enough. Leave extra time if the joke depends on a custom print or a personalized item."
  }
 }
