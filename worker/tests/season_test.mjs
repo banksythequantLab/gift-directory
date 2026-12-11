@@ -11,6 +11,10 @@ ok("Nov 27: Thanksgiving gone, Black Friday still on", !titles(at("2026-11-27T17
 ok("Cyber Monday still shows Black Friday", titles(at("2026-11-30T17:00:00Z")).includes("Black Friday"));
 ok("Dec 1: Black Friday gone", !titles(at("2026-12-01T17:00:00Z")).includes("Black Friday"));
 ok("Dec 13: Hanukkah gone, last-minute added", !titles(at("2026-12-13T17:00:00Z")).includes("Hanukkah") && seasonGroups(at("2026-12-13T17:00:00Z")).find(g => g.title === "Christmas").links.some(l => l[0].includes("last-minute")));
+{ const xl = ms => seasonGroups(ms).find(g => g.title === "Christmas").links.map(l => l[0]);
+  ok("Dec 14: no him/her/certificate links yet", !xl(at("2026-12-14T17:00:00Z")).some(h => /for-him|certificate/.test(h)));
+  ok("Dec 15: him, her, coworkers, subscription, certificate", ["last-minute-gifts-for-him", "last-minute-gifts-for-her", "last-minute-gifts-for-coworkers", "subscription-gifts", "/printable-gift-certificate"].every(s => xl(at("2026-12-15T17:00:00Z")).some(h => h.endsWith(s))));
+  ok("certificate link survives the listed filter", seasonBox(at("2026-12-20T17:00:00Z"), new Set()).includes("/printable-gift-certificate")); }
 ok("Dec 26: nothing", seasonGroups(at("2026-12-26T17:00:00Z")).length === 0 && seasonBox(at("2026-12-26T17:00:00Z")) === "");
 ok("July: nothing", seasonGroups(at("2026-07-04T17:00:00Z")).length === 0);
 ok("Nov 1 late evening ET is still Nov 1", titles(at("2026-11-02T03:00:00Z")).includes("Christmas"));

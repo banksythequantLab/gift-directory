@@ -33,6 +33,12 @@ export function seasonGroups(nowMs = Date.now()) {
     groups.push({ title: "Christmas", links: [
       ["/christmas-shipping-deadlines", "Christmas shipping deadlines: when to order"],
       ...(today >= ymd(y, 12, 12) ? [["/gifts/last-minute-christmas-gifts", "Last-minute Christmas gifts"]] : []),
+      ...(today >= ymd(y, 12, 15) ? [
+        ["/gifts/last-minute-gifts-for-him", "Last-minute gifts for him"],
+        ["/gifts/last-minute-gifts-for-her", "Last-minute gifts for her"],
+        ["/gifts/last-minute-gifts-for-coworkers", "Last-minute gifts for coworkers"],
+        ["/gifts/subscription-gifts", "Subscription gifts (nothing to ship)"],
+        ["/printable-gift-certificate", "Print a free gift certificate"]] : []),
       ["/gifts/what-to-bring-to-christmas-dinner-not-food", "What to bring to Christmas dinner (not food)"],
       ["/gifts/christmas-hostess-gifts-under-25", "Christmas hostess gifts under $25"],
       ["/gifts/christmas-eve-box-ideas", "Christmas Eve box ideas"],
