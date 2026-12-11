@@ -21,9 +21,11 @@ const CHRISTMAS = [
   "law-office-secret-santa-gifts", "christmas-gifts-for-mail-carrier", "christmas-gifts-for-neighbors",
 ];
 // Board key, Pinterest board name, feed file, and which guides go on it (first match wins; Christmas list first).
-const SKIP = /valentine|anniversary|hanukkah|halloween|easter|mother-?s-day|father-?s-day|graduation|wedding|baby-shower|bridal|retirement|birthday|housewarming|sympathy|get-well|thanksgiving|friendsgiving|new-years|doctor-who/;
+const SKIP = /anniversary|hanukkah|halloween|easter|mother-?s-day|father-?s-day|graduation|wedding|baby-shower|bridal|retirement|birthday|housewarming|sympathy|get-well|thanksgiving|friendsgiving|new-years|doctor-who/;
 const BOARDS = [
   { key: "christmas", board: "Christmas Gift Ideas 2026", feed: "feed.xml", test: s => CHRISTMAS.includes(s) || /christmas/.test(s) },
+  // Valentine's board: its feed is connected in Pinterest on Dec 26, when Christmas searches drop off.
+  { key: "valentine", board: "Valentine's Day Gift Ideas", feed: "valentine.xml", test: s => /valentine|galentine|long-distance/.test(s) },
   { key: "stocking", board: "Stocking Stuffers", feed: "stocking.xml", test: s => /stocking/.test(s) },
   { key: "santa", board: "Secret Santa & White Elephant", feed: "santa.xml", test: s => /secret-santa|white-elephant|gag-gifts|coworker/.test(s) },
   { key: "jobs", board: "Gifts by Profession", feed: "jobs.xml", test: s => /nurse|lawyer|attorney|paralegal|teacher|doctor|emt|mail-carrier|boss|employee|client|police|firefighter|coach|babysitter|dentist|pharmac|\bvet|pilot|engineer|accountant|realtor|chef|hairstylist|therapist|professor|soldier|lifeguard|truck-driver|law-student|nursing-student|bar-exam/.test(s) },
@@ -36,17 +38,17 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const unesc = s => String(s).replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">");
 const short = (s, n = 46) => { s = unesc(s).replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s; };
 
-function pinHtml({ title, count, from, items }) {
+function pinHtml({ title, count, from, items, kick = `Gift guide · ${new Date().getFullYear()}`, c = { main: "#1f5135", accent: "#a3261f", bg: "#fbf6e9" } }) {
   return `<!doctype html><html><head><meta charset="utf-8"><style>
-*{box-sizing:border-box;margin:0}body{width:1000px;height:1500px;background:#fbf6e9;font-family:Georgia,serif;color:#1d2b22;display:flex;flex-direction:column;padding:80px 76px;border:22px solid #1f5135}
-.kick{font:700 30px Arial,sans-serif;letter-spacing:.14em;color:#a3261f;text-transform:uppercase}
+*{box-sizing:border-box;margin:0}body{width:1000px;height:1500px;background:${c.bg};font-family:Georgia,serif;color:#1d2b22;display:flex;flex-direction:column;padding:80px 76px;border:22px solid ${c.main}}
+.kick{font:700 30px Arial,sans-serif;letter-spacing:.14em;color:${c.accent};text-transform:uppercase}
 h1{font-size:${title.length > 38 ? 82 : 96}px;line-height:1.04;margin:26px 0 30px}
-.meta{font:600 34px Arial,sans-serif;color:#1f5135;margin-bottom:46px}
+.meta{font:600 34px Arial,sans-serif;color:${c.main};margin-bottom:46px}
 ul{list-style:none;padding:0;border-top:3px solid #c9b37e}li{font:400 36px Arial,sans-serif;padding:24px 0 24px 52px;text-indent:-52px;border-bottom:3px solid #c9b37e}
-li:before{content:"\\2605";color:#a3261f;display:inline-block;width:52px;text-indent:0}
-.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end}.brand{font-size:58px;font-weight:700;color:#1f5135}
-.cta{font:700 32px Arial,sans-serif;background:#a3261f;color:#fff;padding:20px 30px;border-radius:12px}
-</style></head><body><div class="kick">Gift guide · ${new Date().getFullYear()}</div><h1>${esc(title)}</h1>
+li:before{content:"\\2605";color:${c.accent};display:inline-block;width:52px;text-indent:0}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end}.brand{font-size:58px;font-weight:700;color:${c.main}}
+.cta{font:700 32px Arial,sans-serif;background:${c.accent};color:#fff;padding:20px 30px;border-radius:12px}
+</style></head><body><div class="kick">${esc(kick)}</div><h1>${esc(title)}</h1>
 <div class="meta">${count} picks in stock${from ? ` · from ${esc(from)}` : ""}</div>
 <ul>${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
 <div class="foot"><div class="brand">gift.directory</div><div class="cta">See all ${count} →</div></div></body></html>`;
@@ -88,7 +90,9 @@ for (const b of BOARDS) for (const slug of byBoard[b.key]) {
   const from = prices.length ? "$" + Math.floor(Math.min(...prices)) : "";
   const ver = cur ? today : "v1", img = `${slug}-${ver}.png`;
   const f = path.join(tmp, slug + ".html");
-  fs.writeFileSync(f, pinHtml({ title: unesc(h1), count, from, items }));
+  // Valentine's pins made in the fall or winter are for the coming February.
+  const d = new Date(now), vYear = d.getFullYear() + (d.getMonth() >= 2 ? 1 : 0);
+  fs.writeFileSync(f, pinHtml({ title: unesc(h1), count, from, items, ...(b.key === "valentine" ? { kick: `Valentine's Day · ${vYear}`, c: { main: "#8e1b3a", accent: "#c2185b", bg: "#fff4f6" } } : {}) }));
   // Own profile folder, so a Chrome that is already open doesn't take the call over.
   execFileSync(CHROME, ["--headless=new", `--user-data-dir=${path.join(tmp, "profile")}`, "--no-first-run", "--disable-gpu", `--screenshot=${path.join(OUT, img)}`, "--window-size=1000,1500", "file:///" + f.replace(/\\/g, "/")], { stdio: "ignore" });
   if (!fs.existsSync(path.join(OUT, img))) { console.log("no image for", slug); skipped++; continue; }

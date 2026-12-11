@@ -4,6 +4,121 @@ import { alertForm, ALERT_CSS } from "./alerts.js";
 import { CLICK_SCRIPT } from "./clicks.js";
 import { RECS_CSS, liveRecs, renderRecs, howWeChose } from "./recs.js";
 import { chooseNote, budgetNote } from "./choose.js";
+// Per-guide extra exclusions for the Valentine's list (wrong items the searches returned).
+const VAL_EXCLUDE = { "valentines-day-gifts-under-25": ["krampus", "ornament", "plush", "blind box", "disney", "hello kitty", "devils"], "long-distance-relationship-gifts": ["floor", "letter opener", "standard"] };
+// Valentine's guides written by hand (the build's AI writer is unavailable); keyed by slug.
+const VAL_TEXT = {
+ "valentines-day-gifts-for-boyfriend": {
+  "meta": "Valentine's Day gifts for your boyfriend, in stock now: wallets, earbuds, hoodies, whiskey glasses, games for two and small personal touches.",
+  "intro": [
+   "The best Valentine's gift for a boyfriend is something he will use that also says you were paying attention: an upgrade to his everyday carry, something cozy, or a plan for the two of you.",
+   "A leather wallet, wireless earbuds, a soft hoodie or a good set of glasses for his drink of choice all work, and a game or experience you share turns the gift into a date.",
+   "Early in a relationship, keep it light and thoughtful rather than expensive; a handwritten note matters more than the price."
+  ],
+  "faq": [
+   {
+    "q": "What should I get my boyfriend for Valentine's Day?",
+    "a": "Something useful with a personal touch: a wallet, earbuds, a hoodie, whiskey glasses, or a game or experience for the two of you."
+   },
+   {
+    "q": "How much should I spend on my boyfriend for Valentine's Day?",
+    "a": "There is no rule; $25 to $75 is common. Match what feels comfortable for how long you have been together."
+   },
+   {
+    "q": "What is a good first Valentine's gift for a boyfriend?",
+    "a": "Keep it light: a favorite snack or drink, a couples game, cozy socks or a date you plan, with a handwritten card."
+   }
+  ]
+ },
+ "valentines-day-gifts-for-girlfriend": {
+  "meta": "Valentine's Day gifts for your girlfriend, in stock now: necklaces, preserved roses, candles, pajamas, spa sets and gifts for a night in.",
+  "intro": [
+   "A Valentine's gift for a girlfriend works best when it feels chosen for her: a delicate necklace, a rose that lasts, something cozy for a night in, or a small luxury she would not buy herself.",
+   "Preserved roses, candles, silk pajamas, a jewelry dish and spa sets are classic for a reason; pair one with a plan for the evening and a handwritten note.",
+   "Early on, smaller and thoughtful beats big and expensive."
+  ],
+  "faq": [
+   {
+    "q": "What should I get my girlfriend for Valentine's Day?",
+    "a": "Something that feels personal: a necklace, a preserved rose, a candle, silk pajamas or a spa set, with a card and a plan for the evening."
+   },
+   {
+    "q": "How much should I spend on my girlfriend for Valentine's Day?",
+    "a": "$25 to $100 covers most gifts. What matters more is that it fits her taste."
+   },
+   {
+    "q": "What is a good gift for a new girlfriend?",
+    "a": "Keep it light: flowers or a preserved rose, a candle, chocolates or a planned date with a handwritten note."
+   }
+  ]
+ },
+ "valentines-day-gifts-under-25": {
+  "meta": "Valentine's Day gifts under $25, in stock now: candles, mugs, chocolates, card games for couples, cozy socks and small romantic touches.",
+  "intro": [
+   "A Valentine's gift does not have to cost much. Under $25 you can find a good candle, a cute mug, chocolates, a couples card game or cozy socks, and with a handwritten note any of them feels personal.",
+   "Small gifts work well for new relationships, for friends on Galentine's Day, or as an extra alongside a dinner or a planned evening.",
+   "Two or three small things wrapped together often feel more thoughtful than one bigger gift."
+  ],
+  "faq": [
+   {
+    "q": "What is a good cheap Valentine's gift?",
+    "a": "A candle, a mug, chocolates, a couples card game or cozy socks, with a handwritten note."
+   },
+   {
+    "q": "Is a $20 Valentine's gift OK?",
+    "a": "Yes. Especially early in a relationship, a thoughtful small gift is often better received than an expensive one."
+   },
+   {
+    "q": "How do I make a cheap gift feel special?",
+    "a": "Write a real note, wrap it well, and pair it with time together, like a home-cooked dinner or a movie night."
+   }
+  ]
+ },
+ "galentines-day-gifts": {
+  "meta": "Galentine's Day gifts for friends, in stock now: friendship bracelets, candles, cozy socks, spa sets, best friend mugs and small treats.",
+  "intro": [
+   "Galentine's Day, on or around February 13, is for celebrating your friends. Gifts are usually small and fun: something to match, something cozy, or a treat for a night in together.",
+   "Friendship bracelets, best friend mugs, face mask sets, lip balm, scrunchies and candles are easy to buy in sets of several, so everyone at brunch gets one.",
+   "Keep each gift around $10 to $30 so it feels fun, not like an obligation."
+  ],
+  "faq": [
+   {
+    "q": "What do you give for Galentine's Day?",
+    "a": "Small, fun gifts for friends: friendship bracelets, mugs, face masks, candles, cozy socks or treats to share."
+   },
+   {
+    "q": "When is Galentine's Day?",
+    "a": "February 13, the day before Valentine's Day, though many friends celebrate on the nearest weekend."
+   },
+   {
+    "q": "How much should I spend on Galentine's gifts?",
+    "a": "Around $10 to $30 per friend is typical; matching small gifts for the whole group work well."
+   }
+  ]
+ },
+ "long-distance-relationship-gifts": {
+  "meta": "Long-distance relationship gifts, in stock now: touch lamps, matching bracelets, open-when letters, couples journals and custom map prints.",
+  "intro": [
+   "Long-distance gifts are about feeling close when you are apart. The best ones connect you every day, like a touch lamp that lights up when the other person taps theirs, or matching bracelets.",
+   "Open-when letters, a shared couples journal, a custom map of where you met and a digital photo frame you can both send pictures to keep the connection going between visits.",
+   "Order early: shipping to another city, and especially another country, takes longer, so check delivery to their address."
+  ],
+  "faq": [
+   {
+    "q": "What is a good gift for a long-distance relationship?",
+    "a": "Something that connects you daily: touch lamps, matching bracelets, open-when letters, a couples journal or a shared digital photo frame."
+   },
+   {
+    "q": "How do touch lamps work?",
+    "a": "Each person has a lamp on Wi-Fi; when one taps theirs, the other lights up, wherever it is. Both lamps need an internet connection."
+   },
+   {
+    "q": "How do I send a gift to someone far away?",
+    "a": "Ship straight to their address and check the delivery date for their location; international orders can take much longer."
+   }
+  ]
+ }
+};
 // Long-tail gift guides at gift.directory/gifts/<slug>: one keyword per page, real products from
 // Channel3 with AI reasons, a short guide and FAQ written once and stored, server-rendered for crawlers.
 
@@ -340,8 +455,11 @@ export const THEME_PAGES = [
     ["galentines-day-gifts", "Galentine's Day gifts for friends", "my best friends", 30, ["friendship bracelet", "scented candle", "cozy socks", "face mask spa set", "best friend mug", "lip balm set", "scrunchie set"]],
     ["valentines-day-gifts-under-50", "Valentine's Day gifts under $50", "my partner", 50, ["heart necklace", "preserved rose", "couples card game", "scented candle", "personalized mug", "cozy blanket", "chocolate gift box"]],
     ["long-distance-relationship-gifts", "Long-distance relationship gifts", "my long-distance partner", 75, ["long distance touch lamp", "long distance bracelets", "open when letters envelopes", "couples journal book", "custom map print", "long distance relationship pillow", "digital photo frame"]],
+    ["valentines-day-gifts-for-boyfriend", "Valentine's Day gifts for your boyfriend", "my boyfriend", 75, ["leather wallet", "wireless earbuds", "cozy hoodie", "whiskey glasses set", "couples card game", "grooming kit", "cologne gift set"]],
+    ["valentines-day-gifts-for-girlfriend", "Valentine's Day gifts for your girlfriend", "my girlfriend", 75, ["heart necklace", "preserved rose dome", "silk pajamas", "luxury candle", "spa gift set", "jewelry dish", "cozy slippers"]],
+    ["valentines-day-gifts-under-25", "Valentine's Day gifts under $25", "my partner", 25, ["scented candle", "cute mug", "chocolate gift box", "couples card game", "cozy socks", "lip balm set", "heart keychain"]],
     ["10-best-valentines-day-gifts", "10 best Valentine's Day gifts", "my partner", 150, ["heart necklace", "preserved rose dome", "personalized night sky star map", "wireless earbuds", "luxury candle", "silk pajamas", "couples card game", "leather wallet", "women's spa gift basket", "chocolate gift box"]],
-  ].map(([slug, kw, who, budget, slots]) => T(slug, kw, who, budget, "Valentine's Day", null, slots, { occasion: "Valentine's Day", exclude: ["baby", "kids", "toddler", "children's", "infant", "personalized book | letters"], count: slots.length, minCount: Math.min(6, slots.length - 1) })),
+  ].map(([slug, kw, who, budget, slots]) => T(slug, kw, who, budget, "Valentine's Day", null, slots, { occasion: "Valentine's Day", exclude: ["baby", "kids", "toddler", "children's", "infant", "personalized book | letters", ...(VAL_EXCLUDE[slug] || [])], count: slots.length, minCount: Math.min(6, slots.length - 1), ...(VAL_TEXT[slug] ? { guideText: VAL_TEXT[slug] } : {}) })),
 ];
 
 // Holiday long-tail first. `store` links the page into a gift.directory store (and its group gifts).
@@ -1432,9 +1550,10 @@ const WHO = { law: ["lawyer", "lawyers", "attorney", "attorneys", "law", "parale
   medical: ["nurse", "nurses", "nursing", "doctor", "doctors", "medical", "physician", "pharmacist", "pharmacists", "pharmacy", "dentist", "dentists", "dental", "emt", "emts"],
   fire: ["firefighter", "firefighters", "fire"], police: ["police", "officer", "officers"], military: ["military", "soldier", "soldiers"],
   teaching: ["teacher", "teachers", "principal", "principals", "class"], office: ["boss", "coworker", "coworkers", "employee", "employees", "client", "clients", "office"],
-  dad: ["dad", "him", "husband", "boyfriend", "brother", "men"], mom: ["mom", "her", "wife", "girlfriend", "sister", "women"], kids: ["kids", "toddlers", "teens", "teen", "tweens", "boys", "girls"] };
+  dad: ["dad", "him", "husband", "boyfriend", "brother", "men", "son", "uncle", "nephew", "grandpa"], mom: ["mom", "her", "wife", "girlfriend", "sister", "women", "daughter", "aunt", "niece", "grandma"], kids: ["kids", "toddlers", "teens", "teen", "tweens", "boys", "girls"],
+  family: ["son", "daughter", "aunt", "uncle", "niece", "nephew", "grandparents", "in-laws", "laws", "family"], friend: ["friend", "friends", "bestie", "dating"], couple: ["couple", "couples", "together", "dating", "boyfriend", "girlfriend", "husband", "wife"] };
 const OCC = { retirement: /retire/, graduation: /graduat|academy|passed|students?\b/, santa: /secret-santa|white-elephant|gag-gifts|stocking/, christmas: /christmas|hanukkah/,
-  thanks: /thank|appreciation/, birthday: /birthday|year-old/, love: /anniversary|valentine/, home: /wedding|registry|housewarming|homeowner|new-parents|baby/ };
+  thanks: /thank|appreciation/, birthday: /birthday|year-old/, love: /anniversary|valentine/, home: /wedding|registry|housewarming|homeowner|new-parents|baby/, hard: /has-everything|wants-nothing|hard-to-shop|experience|unique/, host: /host|what-to-bring|dinner-party|party-gifts/ };
 const tags = p => { const w = p.slug.split("-");
   return { who: Object.keys(WHO).filter(k => WHO[k].some(t => w.includes(t))), occ: Object.keys(OCC).filter(k => OCC[k].test(p.slug)) }; };
 export function related(p, built = null, n = 11) {
