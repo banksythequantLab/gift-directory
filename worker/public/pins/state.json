@@ -2190,5 +2190,35 @@
   "from": "$13",
   "meta": "Discover thoughtful gifts for fairy lovers this Christmas. Find enchanting ideas perfect for the holiday season, under $60.",
   "board": "hobby"
+ },
+ "last-minute-gifts-for-coworkers": {
+  "ver": "v1",
+  "img": "last-minute-gifts-for-coworkers-v1.png",
+  "at": 1797005806492,
+  "title": "Last-minute gifts for coworkers",
+  "count": 16,
+  "from": "$7",
+  "meta": "Last-minute gifts for coworkers under $25, in stock now, plus how to buy several at once and still have them in time.",
+  "board": "santa"
+ },
+ "last-minute-gifts-for-him": {
+  "ver": "v1",
+  "img": "last-minute-gifts-for-him-v1.png",
+  "at": 1797005806492,
+  "title": "Last-minute gifts for him",
+  "count": 16,
+  "from": "$16",
+  "meta": "Last-minute gifts for him in stock now at big retailers, plus how to still get one in time with pickup or same-day delivery.",
+  "board": "him"
+ },
+ "last-minute-gifts-for-her": {
+  "ver": "v1",
+  "img": "last-minute-gifts-for-her-v1.png",
+  "at": 1797005806492,
+  "title": "Last-minute gifts for her",
+  "count": 16,
+  "from": "$16",
+  "meta": "Last-minute gifts for her in stock now at big retailers, plus how to still get one in time with pickup or same-day delivery.",
+  "board": "him"
  }
 }

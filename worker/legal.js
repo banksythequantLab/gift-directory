@@ -42,6 +42,33 @@ export const LEGAL = {
         "<b>Niche stores.</b> Anyone can launch a gift store for their people, such as nurses, golfers or a law firm, at <i>yourname</i>.gift.directory. The AI drafts the store and the owner edits it; stores run on a PayPal subscription.") +
       sec("Who runs it", "gift.directory is operated by Banksy AI LLC and was founded by Derek Soltis, a New York attorney. The first store, Lawyer Gifts, came out of years of watching clients and colleagues try to say thank you. Questions, corrections and partnership requests go to our <a href=\"/contact\">contact page</a>.") +
       sec("How we make money", "Store owners pay a monthly subscription. When you buy through a retailer link, we may earn a commission at no extra cost to you. Gift-guide pages may show an advertisement at the bottom of the page. As an Amazon Associate we earn from qualifying purchases.") },
+  "printable-gift-certificate": { title: "Free printable gift certificate: fill in and print | gift.directory", meta: "Free printable gift certificate for last-minute gifts: type who it is for, what the gift is and a message, then print it. No sign-up.",
+    body: h1("Free printable gift certificate") + `<p class="muted" style="max-width:780px">For a gift that has not arrived yet, an experience, a promise or a homemade "coupon". Fill it in, check the preview, and print. Nothing you type leaves your browser.</p>
+<style>
+.gc-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;max-width:780px;margin:14px 0}
+.gc-form label{font-size:.85rem;color:#374151}.gc-form input,.gc-form textarea{width:100%;padding:8px;border:1px solid #c9c9c9;border-radius:6px;font:inherit}
+.gc-cert{max-width:780px;aspect-ratio:1.6;border:10px double #1f5135;background:#fbf6e9;padding:28px 36px;text-align:center;font-family:Georgia,serif;color:#1d2b22;display:flex;flex-direction:column;justify-content:center;gap:10px;margin:18px 0}
+.gc-cert .k{font:700 .9rem Arial,sans-serif;letter-spacing:.2em;color:#a3261f;text-transform:uppercase}.gc-cert .t{font-size:2.3rem;font-weight:700}
+.gc-cert .g{font-size:1.5rem}.gc-cert .m{font-style:italic;max-width:85%;margin:0 auto}.gc-cert .row{display:flex;justify-content:space-around;font-size:1.05rem}
+@media print{body *{visibility:hidden}.gc-cert,.gc-cert *{visibility:visible}.gc-cert{position:fixed;left:0;top:0;width:100%;max-width:none;margin:0}}
+</style>
+<div class="gc-form">
+<div><label for="gc-to">To</label><input id="gc-to" maxlength="60" placeholder="Mom"></div>
+<div><label for="gc-from">From</label><input id="gc-from" maxlength="60" placeholder="Sam"></div>
+<div><label for="gc-gift">The gift</label><input id="gc-gift" maxlength="90" placeholder="A cooking class for two"></div>
+<div><label for="gc-when">Good for / valid until (optional)</label><input id="gc-when" maxlength="60" placeholder="Any Saturday in January"></div>
+<div style="grid-column:1/-1"><label for="gc-msg">Message (optional)</label><textarea id="gc-msg" rows="2" maxlength="200" placeholder="Merry Christmas! Your gift is on its way."></textarea></div>
+</div>
+<div class="gc-cert" id="gc-cert"><div class="k">Gift certificate</div><div class="t">This entitles <span id="o-to">Mom</span> to</div>
+<div class="g" id="o-gift">A cooking class for two</div><div class="m" id="o-msg">Merry Christmas! Your gift is on its way.</div>
+<div class="row"><span>From: <b id="o-from">Sam</b></span><span id="o-when-wrap">Good for: <b id="o-when">Any Saturday in January</b></span></div></div>
+<p><button class="btn" type="button" onclick="window.print()">Print the certificate</button></p>
+<script>(function(){var f={to:"Mom",from:"Sam",gift:"A cooking class for two",when:"Any Saturday in January",msg:"Merry Christmas! Your gift is on its way."};
+Object.keys(f).forEach(function(k){var i=document.getElementById("gc-"+k),o=document.getElementById("o-"+k);i.addEventListener("input",function(){o.textContent=i.value||f[k];
+if(k==="when")document.getElementById("o-when-wrap").style.visibility=i.value||!i.dataset.t?"visible":"hidden";i.dataset.t="1";});});})();</script>
+` + sec("Ideas for what to put on it",
+      "An experience you will do together: a dinner, a class, a concert or a day trip. A gift that is still in the mail: name it and add 'on its way'. A promise of your time: babysitting, a home-cooked meal, help with a project.",
+      "Want something to buy instead? See <a href=\"/gifts/last-minute-christmas-gifts\">last-minute Christmas gifts</a>, <a href=\"/gifts/subscription-gifts\">subscription gifts</a> and the <a href=\"/christmas-shipping-deadlines\">Christmas shipping deadlines</a>.") },
   "how-we-pick": { title: "How we pick gifts - gift.directory", meta: "How every gift.directory guide is built: real in-stock products, a plan of gift kinds, AI-written reasons from the listings, and how we make money.",
     body: h1("How we pick gifts") +
       "<p style=\"max-width:780px\">Every gift guide on gift.directory is built the same way, and every guide says so in a short \"How we chose\" note. This page explains the steps in full, including what we do not do.</p>" +

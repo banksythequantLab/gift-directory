@@ -23,6 +23,7 @@ ok("pronouns follow the page", ageFaq("gifts-for-8-year-old-girls")[0].a.include
 ok("topic notes: law office Secret Santa", ageNote("law-office-secret-santa-gifts").includes("Secret Santa at a law office") && ageFaq("law-office-secret-santa-gifts").length === 3);
 for (const s of ["hanukkah-gifts-for-adults", "eight-nights-of-hanukkah-gifts", "hanukkah-gifts-for-kids", "hanukkah-hostess-gifts"]) ok("topic notes: " + s, ageNote(s).length > 200 && ageFaq(s).length === 3 && !/christmas gift/i.test(ageNote(s)));
 ok("hanukkah candle count is 44", ageFaq("hanukkah-gifts-for-adults")[2].a.startsWith("44"));
+for (const s of ["last-minute-christmas-gifts", "last-minute-gifts-for-him", "last-minute-gifts-for-her", "last-minute-gifts-for-coworkers", "subscription-gifts"]) ok("topic notes: " + s, ageNote(s).length > 200 && ageFaq(s).length === 3);
 ok("topic notes use their own tips, not the toddler list", !ageNote("gifts-for-emts").includes("cpsc.gov") && ageNote("gifts-for-emts").includes("agencies set rules"));
 console.log(`agenotes_test: ${passed} passed, ${failed} failed`);
 if (failed) process.exitCode = 1;

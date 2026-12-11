@@ -67,7 +67,7 @@ const SHIP_PHASES = {
     [1, 14, "Ordering for Christmas?", "Order by about <b>Dec. 14</b> for standard shipping. Stores' last days to ship by ground are Dec. 15-18, and most need a day or two to send your order. Check the \"arrives by\" date at checkout."],
     [15, 18, "Standard shipping is almost over", "Ground cutoffs run Dec. 15-18. For anything you order now, choose 2-day or faster shipping and check that checkout shows arrival by Dec. 24."],
     [19, 22, "Choose fast shipping now", "Two-day services ship until <b>Dec. 22</b> and overnight until <b>Dec. 23</b>. Only order where checkout shows arrival by Dec. 24."],
-    [23, 24, "Too late for most shipping", "Look for same-day delivery or in-store pickup, or give a gift card or an experience instead. <a href=\"/gifts/last-minute-christmas-gifts\">Last-minute Christmas gifts &rarr;</a>"],
+    [23, 24, "Too late for most shipping", "Look for same-day delivery or in-store pickup, or give a gift card or an experience instead (<a href=\"/printable-gift-certificate\">print a free gift certificate</a>). <a href=\"/gifts/last-minute-christmas-gifts\">Last-minute Christmas gifts &rarr;</a>"],
   ],
 };
 export function shipBox(nowMs = Date.now(), slug = "") {
