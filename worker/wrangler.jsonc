@@ -36,7 +36,7 @@
     "PAYPAL_PLAN_ID": "P-10T383300X8815800NLWMZCY",
     // Live $19/month plan (fill in from scripts/setup-plan.mjs run with PAYPAL_ENV=live). Used only when PAYPAL_ENV is "live".
     "PAYPAL_LIVE_PLAN_ID": "P-6AB328251B122504UNL3DMTA",
-    "TEXT_MODEL": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+    "TEXT_MODEL": "nvidia/nemotron-3-super-120b-a12b",
     // The shop: Printful store "gift.directory" (Manual order / API). Secret PRINTFUL_TOKEN holds the API token.
     // SHOP_PUBLIC "1" links the shop from stores; SHOP_FULFILL "1" (live PayPal only) confirms Printful orders instead of leaving drafts.
     "PRINTFUL_STORE_ID": "19038070",
