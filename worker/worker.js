@@ -55,12 +55,12 @@ const paypalOn = env => !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_CLIENT_SECRET);
 // The finder's model: OpenAI-compatible chat on Nebius Token Factory, JSON out.
 function aiFor(env) {
   // `ms`: how long to wait. Guide builds take the default; the shopper-facing finder passes tighter limits.
-  return async (system, user, ms = 25000) => {
+  return async (system, user, ms = 60000) => {
     if (!env.NEBIUS_API_KEY) throw new Error("no model key");
     const base = (env.NEBIUS_BASE_URL || "https://api.tokenfactory.nebius.com/v1").replace(/\/+$/, "");
     const r = await fetch(`${base}/chat/completions`, { method: "POST",
       headers: { authorization: `Bearer ${env.NEBIUS_API_KEY}`, "content-type": "application/json" },
-      body: JSON.stringify({ model: env.TEXT_MODEL || "Qwen/Qwen3-235B-A22B-Instruct-2507", temperature: 0.4, max_tokens: 1200,
+      body: JSON.stringify({ model: env.TEXT_MODEL || "Qwen/Qwen3-235B-A22B-Instruct-2507", temperature: 0.4, max_tokens: 3000, chat_template_kwargs: { enable_thinking: false, thinking: false },
         response_format: { type: "json_object" }, messages: [{ role: "system", content: system }, { role: "user", content: user }] }),
       signal: AbortSignal.timeout(ms) });
     if (!r.ok) throw new Error(`model ${r.status}`);
