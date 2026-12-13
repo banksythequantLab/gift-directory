@@ -466,8 +466,8 @@ export const THEME_PAGES = [
 export const PAGES = [
   // lawyers & law
   P("christmas-gifts-for-lawyers", "Christmas gifts for lawyers", "a lawyer", "Christmas", 200, { store: "lawyers", topic: "Law", ownerPicks: { by: "Derek's Picks", groups: [{ items: [{ name: "B5 Zippered Padfolio", note: "Everyone looks more professional with one.", q: "leather zippered padfolio" }] }] } }),
-  P("gifts-for-attorneys-under-100", "Gifts for attorneys under $100", "an attorney", "any occasion", 100, { store: "lawyers", topic: "Law" }),
-  P("thank-you-gifts-for-your-lawyer", "Thank you gifts for your lawyer", "my lawyer, from a grateful client", "won my case", 200, { store: "lawyers", topic: "Law" }),
+  P("gifts-for-attorneys-under-100", "Gifts for attorneys under $100", "an attorney", "any occasion", 100, { titleKw: "Gifts for Attorneys & Lawyers Under $100", metaTag: "Gifts for attorneys and lawyers under $100, for the office or home, in stock now with live prices from top retailers. Updated daily.", store: "lawyers", topic: "Law" }),
+  P("thank-you-gifts-for-your-lawyer", "Thank you gifts for your lawyer", "my lawyer, from a grateful client", "won my case", 200, { titleKw: "Thank You Gifts for Your Lawyer or Attorney", metaTag: "Thank-you gifts for your lawyer or attorney after a case closes: thoughtful ideas a grateful client can send, in stock now with live prices.", store: "lawyers", topic: "Law" }),
   P("gifts-for-new-lawyers", "Gifts for new lawyers", "a newly admitted lawyer", "sworn in", 150, { store: "lawyers", topic: "Law", ownerPicks: { by: "Derek's Picks", groups: [{ items: [{ name: "Executive Leather Writing Portfolio", note: "Look professional. Good for resumes or first case file.", q: "executive leather writing portfolio" }] }] } }),
   P("bar-exam-passed-gifts", "Gifts for passing the bar exam", "someone who just passed the bar", "passed the bar", 150, { store: "lawyers", topic: "Law" }),
   P("law-school-graduation-gifts", "Law school graduation gifts", "a law school graduate", "graduation", 150, { store: "lawyers", topic: "Law", ownerPicks: { by: "Derek's Picks", groups: [{ items: [{ name: "Italian Leather Portfolio", note: "Looks classy carrying resumes or eventually case files.", q: "Italian leather portfolio" }] }] } }),
@@ -478,7 +478,7 @@ export const PAGES = [
     slots: ["desk organizer","insulated tumbler","leather padfolio","mug warmer","ergonomic wrist rest","gel pen set","ceramic coffee mug","desk plant"] }),
   P("scales-of-justice-gifts", "Scales of justice gifts", "a lawyer", "any occasion", 300, { store: "lawyers", topic: "Law", notes: "scales of justice, Lady Justice, gavel themed gifts" }),
   P("gifts-for-female-lawyers", "Gifts for female lawyers", "a woman who is a lawyer", "Christmas", 200, { store: "lawyers", topic: "Law" }),
-  P("law-office-secret-santa-gifts", "Secret Santa gifts for a law office", "a coworker at a law firm", "Secret Santa", 30, { store: "lawyers", topic: "Law" }),
+  P("law-office-secret-santa-gifts", "Secret Santa gifts for a law office", "a coworker at a law firm", "Secret Santa", 30, { titleKw: "Secret Santa Gifts for Lawyers & Law Offices", metaTag: "Secret Santa gifts for lawyers, paralegals and law-office coworkers, at Secret Santa prices and in stock now, with live prices from top retailers.", store: "lawyers", topic: "Law" }),
   // ---- profession guides by occasion: retirement, graduation, Secret Santa, boss & coworker (Nov 2026) ----
   ...(() => {
     const X = ["saw:","billy the puppet","horror","skull","jekyll","electric shock","shock flashlight","prank","fart","smart ass","replacement","refill","bulk","gift card"];
@@ -1161,7 +1161,7 @@ export const PAGES = [
   P("white-elephant-gifts-that-get-stolen", "White elephant gifts that get stolen", "anyone at a gift exchange", "white elephant", 30, { topic: "Holidays", count: 8, minCount: 5,
     slots: ["heat changing mug", "novelty scented candle", "party card game", "novelty socks", "desktop game", "funny doormat", "LED bluetooth speaker", "novelty throw blanket"],
     notes: "the gifts people fight over at a swap: funny or surprisingly useful, never crude" }),
-  P("gag-gifts-for-coworkers-under-15", "Gag gifts for coworkers under $15", "a coworker with a sense of humor", "Secret Santa", 15, { topic: "Work & office", count: 7, minCount: 5,
+  P("gag-gifts-for-coworkers-under-15", "Gag gifts for coworkers under $15", "a coworker with a sense of humor", "Secret Santa", 15, { titleKw: "Funny Gag Gifts for Coworkers Under $15", metaTag: "Gag gifts under $15 for the office Secret Santa or white elephant swap: funny picks that stay work-appropriate, in stock now with live prices.", topic: "Work & office", count: 7, minCount: 5,
     slots: ["funny coffee mug", "desk toy", "novelty pen", "stress ball", "funny sticky notes", "novelty keychain", "novelty socks"],
     notes: "office-safe jokes: nothing crude, nothing HR would mind" }),
   P("magic-kits-for-kids", "Magic kits for kids", "a child age 6 to 12", "birthday or Christmas", 50, { topic: "Kids", novelty: true, count: 7, minCount: 5, exclude: KIDS_EXCLUDE,
@@ -1455,7 +1455,7 @@ export function renderGuide(p, row, related, storeUrl, ad = "", teams = "", extr
   const g = JSON.parse(row.guide_json), cards = JSON.parse(row.cards_json || "[]");
   const url = `${ROOT}/gifts/${p.slug}`, updated = new Date(row.updated_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
   // The count leads the reader to what the page holds: "Gifts for nurses: 16 picks in stock (2026)".
-  const title = cards.length ? `${p.keyword}: ${cards.length} picks in stock (${new Date(row.updated_at).getUTCFullYear()}) | gift.directory` : `${p.keyword} | gift.directory`;
+  const title = cards.length ? `${p.titleKw || p.keyword}: ${cards.length} picks in stock (${new Date(row.updated_at).getUTCFullYear()}) | gift.directory` : `${p.titleKw || p.keyword} | gift.directory`;
   const recs = liveRecs(g.recs, cards), onSale = cards.filter(c => saveBadge(c)).length, faq = [...ageFaq(p.slug), ...g.faq];
   const body = `<div class="crumbs"><a href="/">gift.directory</a> › <a href="/gifts">Gift guides</a> › <a href="/gifts/topic/${topicSlug(p.topic)}">${esc(p.topic)}</a></div>
 <h1 style="font-family:Georgia,serif;margin:4px 0 6px">${esc(p.keyword)}</h1>
@@ -1480,7 +1480,7 @@ ${faq.length ? `<h2 style="font-family:Georgia,serif">Questions people ask</h2>$
     ...(faq.length ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] : []),
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Gift guides", item: `${ROOT}/gifts` }, { "@type": "ListItem", position: 2, name: p.keyword, item: url }] },
   ];
-  return shell(title, ageMeta(p.slug) || g.meta, url, body, ld, ad, (cards.find(c => c.image) || {}).image);
+  return shell(title, p.metaTag || ageMeta(p.slug) || g.meta, url, body, ld, ad, (cards.find(c => c.image) || {}).image);
 }
 // A guide needs at least this many picks to be listed (hub, topics, related links, sitemap) and indexed.
 // A thinner one still opens for anyone who has the link, but tells search engines not to index it.
