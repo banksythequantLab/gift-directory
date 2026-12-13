@@ -11,8 +11,10 @@ const ROOT = "https://gift.directory";
 const CHROME = "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe";
 const OUT = path.resolve("public/pins"), STATE = path.join(OUT, "state.json");
 const WEEK_MS = 7 * 86400e3, MAX_PER_BOARD = 60, FORCE = process.argv.includes("--all");
+// Last-minute guides go first on the Christmas board, with their own header line on the pin.
+const LASTMIN = ["last-minute-gifts-for-him", "last-minute-gifts-for-her", "last-minute-gifts-for-coworkers", "subscription-gifts"];
 const CHRISTMAS = [
-  "last-minute-christmas-gifts", "christmas-gifts-for-dad-who-has-everything", "christmas-gifts-for-mom-who-wants-nothing",
+  ...LASTMIN, "last-minute-christmas-gifts", "christmas-gifts-for-dad-who-has-everything", "christmas-gifts-for-mom-who-wants-nothing",
   "stocking-stuffers-for-adults", "stocking-stuffers-for-men", "stocking-stuffers-for-women", "stocking-stuffers-for-kids",
   "stocking-stuffers-for-teens", "secret-santa-gifts-under-25", "white-elephant-gifts-under-30", "christmas-gifts-under-20",
   "christmas-gifts-for-coworkers-under-25", "christmas-gifts-for-teen-boys", "christmas-gifts-for-teen-girls",
@@ -74,7 +76,9 @@ const now = Date.now(), today = new Date(now).toISOString().slice(0, 10).replace
 let made = 0, kept = 0, skipped = 0;
 for (const b of BOARDS) for (const slug of byBoard[b.key]) {
   const cur = state[slug];
-  if (cur && !FORCE && now - cur.at < WEEK_MS && fs.existsSync(path.join(OUT, cur.img))) { kept++; continue; }
+  // A guide that moved to another board gets a new pin (new guid), so Pinterest posts it there.
+  const moved = cur && cur.board && cur.board !== b.key;
+  if (cur && !FORCE && !moved && now - cur.at < WEEK_MS && fs.existsSync(path.join(OUT, cur.img))) { kept++; continue; }
   const res = await fetch(`${ROOT}/gifts/${slug}`);
   if (!res.ok) { skipped++; continue; }
   const html = await res.text();
@@ -92,7 +96,7 @@ for (const b of BOARDS) for (const slug of byBoard[b.key]) {
   const f = path.join(tmp, slug + ".html");
   // Valentine's pins made in the fall or winter are for the coming February.
   const d = new Date(now), vYear = d.getFullYear() + (d.getMonth() >= 2 ? 1 : 0);
-  fs.writeFileSync(f, pinHtml({ title: unesc(h1), count, from, items, ...(b.key === "valentine" ? { kick: `Valentine's Day · ${vYear}`, c: { main: "#8e1b3a", accent: "#c2185b", bg: "#fff4f6" } } : {}) }));
+  fs.writeFileSync(f, pinHtml({ title: unesc(h1), count, from, items, ...(b.key === "valentine" ? { kick: `Valentine's Day · ${vYear}`, c: { main: "#8e1b3a", accent: "#c2185b", bg: "#fff4f6" } } : LASTMIN.includes(slug) ? { kick: `Last-minute gifts · ${d.getFullYear()}` } : {}) }));
   // Own profile folder, so a Chrome that is already open doesn't take the call over.
   execFileSync(CHROME, ["--headless=new", `--user-data-dir=${path.join(tmp, "profile")}`, "--no-first-run", "--disable-gpu", `--screenshot=${path.join(OUT, img)}`, "--window-size=1000,1500", "file:///" + f.replace(/\\/g, "/")], { stdio: "ignore" });
   if (!fs.existsSync(path.join(OUT, img))) { console.log("no image for", slug); skipped++; continue; }

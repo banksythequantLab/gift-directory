@@ -1552,44 +1552,44 @@
   "board": "him"
  },
  "tech-gifts-for-women": {
-  "ver": "v1",
-  "img": "tech-gifts-for-women-v1.png",
-  "at": 1796932913494,
+  "ver": "20261213",
+  "img": "tech-gifts-for-women-20261213.png",
+  "at": 1797132555601,
   "title": "Tech gifts for women",
   "count": 16,
   "from": "$32",
   "meta": "Discover thoughtful tech gifts for women who love gadgets—perfect for Christmas, with options under $150 and ideas for group gifting.",
-  "board": "her"
+  "board": "him"
  },
  "gifts-for-gamer-girlfriend": {
-  "ver": "v1",
-  "img": "gifts-for-gamer-girlfriend-v1.png",
-  "at": 1796932913494,
+  "ver": "20261213",
+  "img": "gifts-for-gamer-girlfriend-20261213.png",
+  "at": 1797132555601,
   "title": "Gifts for your gamer girlfriend",
   "count": 16,
   "from": "$26",
   "meta": "Looking for gifts for your gamer girlfriend this Christmas? Find thoughtful, fun, and cozy ideas she'll love—perfect for under $100.",
-  "board": "her"
+  "board": "him"
  },
  "gifts-for-expecting-moms": {
-  "ver": "v1",
-  "img": "gifts-for-expecting-moms-v1.png",
-  "at": 1796932913494,
+  "ver": "20261213",
+  "img": "gifts-for-expecting-moms-20261213.png",
+  "at": 1797132555601,
   "title": "Gifts for expecting moms",
   "count": 12,
   "from": "$16",
   "meta": "Thoughtful Christmas gifts for expecting moms—comfort-focused presents under $75, perfect for sharing with family and friends.",
-  "board": "her"
+  "board": "him"
  },
  "most-unique-gifts-for-her": {
-  "ver": "v1",
-  "img": "most-unique-gifts-for-her-v1.png",
-  "at": 1796932913494,
+  "ver": "20261213",
+  "img": "most-unique-gifts-for-her-20261213.png",
+  "at": 1797132555601,
   "title": "The most unique gifts for her",
   "count": 16,
   "from": "$30",
   "meta": "Looking for the most unique gifts for her this Christmas? Discover thoughtful, unusual presents perfect for the woman who has everything, $150 and under.",
-  "board": "her"
+  "board": "him"
  },
  "scales-of-justice-gifts": {
   "ver": "v1",
@@ -2192,34 +2192,34 @@
   "board": "hobby"
  },
  "last-minute-gifts-for-coworkers": {
-  "ver": "v1",
-  "img": "last-minute-gifts-for-coworkers-v1.png",
-  "at": 1797005806492,
+  "ver": "20261213",
+  "img": "last-minute-gifts-for-coworkers-20261213.png",
+  "at": 1797132555601,
   "title": "Last-minute gifts for coworkers",
   "count": 16,
   "from": "$7",
   "meta": "Last-minute gifts for coworkers under $25, in stock now, plus how to buy several at once and still have them in time.",
-  "board": "santa"
+  "board": "christmas"
  },
  "last-minute-gifts-for-him": {
-  "ver": "v1",
-  "img": "last-minute-gifts-for-him-v1.png",
-  "at": 1797005806492,
+  "ver": "20261213",
+  "img": "last-minute-gifts-for-him-20261213.png",
+  "at": 1797132555601,
   "title": "Last-minute gifts for him",
   "count": 16,
   "from": "$16",
   "meta": "Last-minute gifts for him in stock now at big retailers, plus how to still get one in time with pickup or same-day delivery.",
-  "board": "him"
+  "board": "christmas"
  },
  "last-minute-gifts-for-her": {
-  "ver": "v1",
-  "img": "last-minute-gifts-for-her-v1.png",
-  "at": 1797005806492,
+  "ver": "20261213",
+  "img": "last-minute-gifts-for-her-20261213.png",
+  "at": 1797132555601,
   "title": "Last-minute gifts for her",
   "count": 16,
   "from": "$16",
   "meta": "Last-minute gifts for her in stock now at big retailers, plus how to still get one in time with pickup or same-day delivery.",
-  "board": "him"
+  "board": "christmas"
  },
  "valentines-day-gifts-for-him": {
   "ver": "v1",
@@ -2340,5 +2340,15 @@
   "from": "$9",
   "meta": "Valentine's Day gifts under $25, in stock now: candles, mugs, chocolates, card games for couples, cozy socks and small romantic touches.",
   "board": "valentine"
+ },
+ "subscription-gifts": {
+  "ver": "v1",
+  "img": "subscription-gifts-v1.png",
+  "at": 1797132555601,
+  "title": "Subscription gifts",
+  "count": 16,
+  "from": "$12",
+  "meta": "Subscription gifts for Christmas: coffee, snacks, books, socks and hobby boxes that keep arriving, and what to check before you sign someone up.",
+  "board": "christmas"
  }
 }
