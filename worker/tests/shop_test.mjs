@@ -174,6 +174,11 @@ ok("receipt has no tax line without tax", !receiptEmail(row).text.includes("Sale
 const { renderLegal } = await import("../legal.js");
 ok("terms hide the shop section while the shop is hidden", !renderLegal("terms").includes("The gift.directory shop") && !renderLegal("terms").includes("<!--shop-->"));
 has("terms show the shop section when public", renderLegal("terms", { shop: true }), "we'll reprint it or refund you");
+{ const { signupForm } = await import("../newsletter.js");
+  const cert = renderLegal("printable-gift-certificate", { signup: signupForm({ onSales: false }) });
+  ok("certificate page carries the sign-up form when given", cert.includes('action="/api/subscribe"') && cert.includes("gc-cert"));
+  ok("sign-up form sits after the certificate", cert.indexOf('action="/api/subscribe"') > cert.lastIndexOf("gc-cert"));
+  ok("no form unless the worker passes one", !renderLegal("christmas-shipping-deadlines").includes("/api/subscribe")); }
 
 // a store's "Personalize it" shelf
 const tcard = (id, tpl, ptype) => ({ id, kind: "tpl", tpl, ptype, title: `${tpl} ${ptype}`, image: `https://img/${id}.jpg`, price_cents: 1699 });

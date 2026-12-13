@@ -131,7 +131,8 @@ export const SHOP_TERMS = sec("The gift.directory shop",
   `<b>Returns and problems.</b> Because each item is made for you, we don't accept returns or exchanges for a change of mind, a size you chose, or text you typed. If an item arrives damaged, defective, or misprinted, or never arrives, email <a href=\"mailto:${CONTACT}\">${CONTACT}</a> within 30 days of delivery (or of the estimated delivery date) with your order number and a photo, and we'll reprint it or refund you.`,
   "<b>Delivery.</b> Delivery dates are estimates from Printful and the carrier, not guarantees. A gift message, if you add one, is printed on the packing slip.");
 export const LEGAL_SLUGS = Object.keys(LEGAL);
-export function renderLegal(slug, { shop = false } = {}) {
+// signup: the weekly-email form, added at the end of the page (the worker passes it only for pages that should carry it).
+export function renderLegal(slug, { shop = false, signup = "" } = {}) {
   const p = LEGAL[slug];
-  return p ? shell(p.title, p.meta, `https://gift.directory/${slug}`, p.body.replace("<!--shop-->", shop ? SHOP_TERMS : "")) : null;
+  return p ? shell(p.title, p.meta, `https://gift.directory/${slug}`, p.body.replace("<!--shop-->", shop ? SHOP_TERMS : "") + signup) : null;
 }

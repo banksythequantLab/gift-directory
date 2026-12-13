@@ -700,7 +700,9 @@ export default {
       if (parts.length === 1 && LEGAL_SLUGS.includes(parts[0])) {
         if (url.hostname !== ROOT && !isWorkersDev(url.hostname)) return Response.redirect(`https://${ROOT}/${parts[0]}`, 301);
         configureAds(env);
-        return new Response(renderLegal(parts[0], { shop: env.SHOP_PUBLIC === "1" }), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=3600" } });
+        // Late shoppers land on these two; offer them the weekly markdowns email.
+        const signup = ["christmas-shipping-deadlines", "printable-gift-certificate"].includes(parts[0]) && env.EMAIL && env.MAIL_ADDRESS ? signupForm({ onSales: false }) : "";
+        return new Response(renderLegal(parts[0], { shop: env.SHOP_PUBLIC === "1", signup }), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=3600" } });
       }
       // ---------- The weekly sales email: ask, confirm, stop ----------
       if (url.pathname === "/api/subscribe" && request.method === "POST") {
